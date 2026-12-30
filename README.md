@@ -104,6 +104,7 @@ These studies show links, not proof. None of them tested this app.
 <details>
 <summary><b>Sources, rights and a few honest notes</b></summary>
 
+- Made by a Sikh parent and mobile software engineer with more than 15 years of experience, who has worked at Google, LinkedIn, Snap (Snapchat) and Samsung. None of these companies is connected with Kadam.
 - Kadam is a personal project. It is not affiliated with or endorsed by any gurdwara, organization, video channel or employer.
 - The Gurmukhi comes from the open [Shabad OS database](https://github.com/shabados/database). The simple English meanings are ours, written with AI help, and can be wrong. Please learn from a knowledgeable person, and [tell us about mistakes](mailto:kadam-support@googlegroups.com).
 - The sakhis belong to their own channels. We show them through YouTube's player, under [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy), and don't copy the videos.
