@@ -84,7 +84,6 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 
 ## What comes next
 
-- New pictures for every sakhi and chapter, in a style from Sikh art
 - Paath, starting with Japji Sahib
 - A test on real iPhones, which has not happened yet
 

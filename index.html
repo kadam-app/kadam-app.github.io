@@ -1777,7 +1777,7 @@ const vSay=()=>{const l=vLim();return[l.r?`${l.r} in a row`:'',l.d?`${l.d} a day
  const lim=SH.set;SH.set=q=>{const h=lim(q);if(q.p!=='more')return h;const i=h.indexOf('data-id="limit"');if(i<0)return h;const e=h.indexOf('</button>',i)+9;return h.slice(0,e)+setRow('screen',ic('sakhi'),'Sakhi limit',vSay())+h.slice(e)};
  watchView=(k,s)=>{const l=vLim(),n=vLog().n,h=w(k,s);return l.d?`<p class="vleft" role="status">${[...Array(l.d)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n>=l.d?`All ${l.d} sakhis for today are done`:n?`${n} watched today, ${l.d-n} left`:`${l.d} sakhis for today`}</span></p>`+h:h}}
 /* ---------- on the phone: install, saved copies, updates, TV ---------- */
-const APPV='1.36',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const APPV='1.37',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let inst=null,newer=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(S.sheet?.p==='more'||S.sheet?.type==='install')draw()});
 addEventListener('appinstalled',()=>{inst=null;toast('It is on your home screen now')});
