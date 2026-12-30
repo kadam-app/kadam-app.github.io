@@ -1,5 +1,5 @@
 /* keeps the whole app on the phone, so it opens without internet. Videos are never touched */
-const C='seva-29b279f9bd9b',F=["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "sk/love.webp", "f/gurmukhi-500.woff2", "f/gurmukhi-600.woff2", "f/gurmukhi-700.woff2", "f/gurmukhi-800.woff2", "f/latin-500.woff2", "f/latin-600.woff2", "f/latin-700.woff2", "f/latin-800.woff2"],P='seva-pic';
+const C='seva-8f66f5ca8f41',F=["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "sk/love.webp", "f/gurmukhi-500.woff2", "f/gurmukhi-600.woff2", "f/gurmukhi-700.woff2", "f/gurmukhi-800.woff2", "f/latin-500.woff2", "f/latin-600.woff2", "f/latin-700.woff2", "f/latin-800.woff2"],P='seva-pic';
 /* a picture of a sakhi or a chapter is kept when it is first seen, so nothing big downloads by itself */
 const pic=async q=>{const c=await caches.open(P),h=await c.match(q.url)||await caches.match(q.url);if(h)return h;const r=await fetch(q.url,{mode:'cors',credentials:'omit'});if(r.ok)await c.put(q.url,r.clone());return r};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))))));
