@@ -1865,7 +1865,7 @@ const insTxt={ios:[['Tap Share','Tap <b>☰</b> or <b>⋯</b> next to the addres
 const insList=(os,ico)=>`<ol class="insl">${insTxt[os].map(([a,b],i)=>`<li><span><b>${a}</b>${b}</span>${insPic[os][i](ico)}</li>`).join('')}</ol>`+(os==='and'?'<p class="insn"><b>In Samsung Internet:</b> tap the three lines ☰ at the bottom, then <b>Add page to</b>, then <b>Home screen</b>.</p>':'');
 const INSWHY='Kadam is not in the App Store or the Play Store. You add it from this page. It takes one minute, and it is free.';
 /* ---------- on the phone: install, saved copies, updates, TV ---------- */
-const APPV='1.52',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const APPV='1.53',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let inst=null,newer=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(S.sheet?.p==='more'||S.sheet?.type==='install')draw();$('#insc')?.remove();insCard()});
 addEventListener('appinstalled',()=>{inst=null;pref('insno',Date.now()+3e11);insCard();openSheet({type:'install',ok:1})});
