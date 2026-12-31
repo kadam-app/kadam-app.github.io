@@ -34,7 +34,10 @@ def heart(k, x):
     """the same heart as in the app. It gets fuller with every good deed, and is never full"""
     f = min(.94, .2 + .115 * math.log10(x + 1)) if x else 0
     y, c = 92 - 86 * f, '#5c0716' if f > .55 else '#a31a30'
-    red = f'<path d="M-60 {y:.1f}q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0V110H-60Z" fill="url(#red)" clip-path="url(#h)"/>' if f else ''
+    # two soft waves that pass each other, so the red floats like water
+    wave = lambda up, fill, a, b, sec: (f'<path d="M-60 {y - up:.1f}q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0V116H-60Z" fill="{fill}">'
+                                        f'<animateTransform attributeName="transform" type="translate" from="{a} 0" to="{b} 0" dur="{sec}s" repeatCount="indefinite"/></path>')
+    red = f'<g clip-path="url(#h)">{wave(1.5, "#ff9aa0", 60, 0, 7)}{wave(0, "url(#red)", 0, 60, 5)}</g>' if f else ''
     return (f'<path d="{HEART}" fill="#ffe3de"/>{red}<path d="{HEART}" fill="none" stroke="#e0263f" stroke-width="5" stroke-linejoin="round"/>'
             '<path d="M18 34c-1-10 5-16 13-17" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>'
             f'<g fill="none" stroke="{c}" stroke-width="3.600" stroke-linecap="round"><path d="M31 45q5-6 10 0M59 45q5-6 10 0M42 55q8 8 16 0"/></g>'
