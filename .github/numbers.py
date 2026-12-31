@@ -23,8 +23,6 @@ if n['diyas'] == 1:
     WORD['diyas'] = 'diya lit'
 VIRTUES = {'sanjam': 'Sanjam', 'daya': 'Daya', 'santokh': 'Santokh', 'dharam': 'Dharam', 'nimrata': 'Nimrata'}
 hearts = {k: max(0, int(got['hearts'].get(k, 0))) for k in VIRTUES} if isinstance(got.get('hearts'), dict) else None
-if hearts and not any(hearts.values()):
-    hearts = None  # not shown before the first one is counted
 HEART = 'M50 91C19 70 5 53 5 33 5 17 17 6 31 6c8 0 15 4 19 11C54 10 61 6 69 6c14 0 26 11 26 27C95 53 81 70 50 91Z'
 
 
@@ -47,12 +45,10 @@ now = datetime.datetime.now(datetime.timezone.utc)
 east = now.astimezone(zoneinfo.ZoneInfo('America/New_York'))
 when = east.strftime('Last counted %B %-d, %Y, at %-I:%M %p Eastern Time')
 font = 'font-family="ui-rounded,\'SF Pro Rounded\',\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif"'
-temple = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'darbar.svg')).read()
-temple = temple.replace('<svg ', '<svg x="175" y="30" width="450" height="300" overflow="visible" ', 1)
-top = 340
+top = 90
 cells = ''.join(
-    f'<g transform="translate({100 + i * 200} {top})"><g transform="translate(0 40) scale(1.7)">{ICON[k]}</g>'
-    f'<text y="136" font-size="{min(56, 300 // len(short(n[k])))}" font-weight="800" fill="#fff">{short(n[k])}</text>'
+    f'<g transform="translate({122 + i * 186} {top})"><g transform="translate(0 40) scale(1.7)">{ICON[k]}</g>'
+    f'<text y="136" font-size="{min(52, 280 // len(short(n[k])))}" font-weight="800" fill="#fff">{short(n[k])}</text>'
     f'<text y="166" font-size="18" font-weight="600" fill="#e3e6ff">{WORD[k]}</text></g>' for i, k in enumerate(n))
 H = top + 196
 row = ''
@@ -67,8 +63,8 @@ label = ', '.join(f'{n[k]:,} {WORD[k]}' for k in n) + (', hearts grown: ' + ', '
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 {H}" width="800" height="{H}" role="img" aria-label="All families together: {label}. {when}">'
        f'<defs><clipPath id="r"><rect width="800" height="{H}" rx="28"/></clipPath><clipPath id="h"><path d="{HEART}"/></clipPath>'
        '<linearGradient id="red" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#d5122f"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient>'
-       '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#18246f"/><stop offset=".6" stop-color="#3b3a9e"/><stop offset="1" stop-color="#8d479f"/></linearGradient></defs>'
-       f'<g clip-path="url(#r)"><rect width="800" height="{H}" fill="#18246f"/><rect width="800" height="310" fill="url(#sky)"/>{temple}<rect y="{top - 16}" width="800" height="{H}" fill="#18246f"/>'
+       '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#18246f"/><stop offset=".55" stop-color="#2f3290"/><stop offset="1" stop-color="#1b2a7a"/></linearGradient></defs>'
+       f'<g clip-path="url(#r)"><rect width="800" height="{H}" fill="url(#sky)"/>'
        f'<g {font} text-anchor="middle"><text x="400" y="54" font-size="34" font-weight="800" fill="#ffe27a">All families together</text>{cells}{row}'
        f'<text x="400" y="{H - 22}" font-size="16" font-weight="600" fill="#cdd2fb">{when}</text></g></g></svg>\n')
 open(sys.argv[1], 'w').write(svg)
