@@ -1,4 +1,4 @@
-<p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. From scrolling to Sikhi. Together with our kids. One step at a time. A free helper for Sikh parents."></a></p>
+<p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. From scrolling to Sikhi. Together with our kids. One step at a time. An app for parents, with a Kids’ view. Free, no ads."></a></p>
 
 <p align="center"><a href="https://kadam-app.github.io/get/#families"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="Our Kadam Sangat, all families who use Kadam, live: parents who took this step, shabash given, kadam walked, diyas lit, and the five hearts"></a></p>
 
@@ -6,7 +6,7 @@
 
 <h2 align="center"><a href="https://kadam-app.github.io/get/">Open Kadam</a></h2>
 <p align="center"><img src="docs/made-by.webp" width="620" alt="Made with love by a Sikh parent, with 15+ years of building mobile apps at Google, LinkedIn, Snapchat, Samsung and more."></p>
-<p align="center">Free. No account needed. Works on iPhone, Android, tablet and computer.</p>
+<p align="center"><b>An app for parents, with a Kids’ view. Free, no ads.</b><br>No account needed. Works on iPhone, Android, tablet and computer.</p>
 <p align="center"><a href="https://kadam-app.github.io/get/#why">Why Kadam</a> &nbsp;|&nbsp; <a href="#how-it-works">How it works</a> &nbsp;|&nbsp; <a href="#what-each-word-means">What each word means</a> &nbsp;|&nbsp; <a href="#put-it-on-your-phone">Put it on your phone</a> &nbsp;|&nbsp; <a href="#privacy-and-your-data">Privacy</a> &nbsp;|&nbsp; <a href="#help-and-ideas">Help</a></p>
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="docs/tuk-phone.webp"><img src="docs/tuk.webp" width="800" alt="ਚਰਨ ਸਰਨਿ ਗੁਰ ਏਕ ਪੈਡਾ ਜਾਇ ਚਲ ਸਤਿਗੁਰ ਕੋਟਿ ਪੈਡਾ ਆਗੇ ਹੋਇ ਲੇਤ ਹੈ । Take one step toward the Guru, and the Guru comes millions of steps to meet you. Bhai Gurdas Ji, Kabit 111"></picture></p>
