@@ -109,7 +109,10 @@ These studies show links, not proof. None of them tested this app. [See all the 
 - The sakhis belong to their own channels. We show them through YouTube's player, under [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy), and don't copy the videos.
 - Parents decide what is right for their child. Kadam is a family habit app. It is not medical advice, diagnosis or treatment, and we are not doctors. If you are worried about your child, please talk to your child’s doctor. The app comes as it is, with no warranty.
 - The children in the pictures are invented.
-- The font is [Baloo Paaji 2](https://fonts.google.com/specimen/Baloo+Paaji+2), under the SIL Open Font License.
+- The fonts are [Baloo Paaji 2](https://fonts.google.com/specimen/Baloo+Paaji+2) and [Caveat](https://fonts.google.com/specimen/Caveat), both under the SIL Open Font License.
 - The code is public so that the app can be hosted here for free. It has no open source license. If you would like to use it, please write to us first.
+- © 2026 Kadam. All rights reserved. This is only for Kadam’s own work, not for Gurbani, the videos or the fonts. Kadam™ and its logo are the marks of this app.
 
 </details>
+
+<p align="center"><sub>© 2026 Kadam™. All rights reserved.</sub></p>
