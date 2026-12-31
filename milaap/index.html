@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Milaap</title>
+<meta name="theme-color" content="#070a24"><link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:'Baloo Paaji 2';font-weight:500;src:url(../f/gurmukhi-500.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:500;src:url(../f/latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2022;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:600;src:url(../f/gurmukhi-600.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:600;src:url(../f/latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2022;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:700;src:url(../f/gurmukhi-700.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:700;src:url(../f/latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2022;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:800;src:url(../f/gurmukhi-800.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Baloo Paaji 2';font-weight:800;src:url(../f/latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2022;font-display:swap}
+:root{color-scheme:dark;--ink:#f4eedd;--mute:#b4b9dd;--gold:#ffd98a;--line:#ffffff24;--pane:#0b1036b8;--glow:#ffcf87}
+*{box-sizing:border-box;min-width:0}
+html{background:#070a24;overflow-anchor:none}.me:focus{outline:none}
+body{margin:0;color:var(--ink);font:18px/1.62 'Baloo Paaji 2',system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:linear-gradient(#070a24 0%,#10154a 46%,#2b2568 74%,#5a3a78 90%,#8d5a7e 100%)}
+#lap{position:fixed;inset:auto 0 0 0;width:100%;height:240px;z-index:-1;pointer-events:none;transition:opacity 1.2s}
+body.on #lap{opacity:.55}
+header{max-width:680px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 20px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+h1{font-size:22px;font-weight:600;margin:0;line-height:1.2}
+main{max-width:680px;margin:auto;padding:10px 20px 170px}
+button{font:inherit;font-size:16px;line-height:1.3;min-height:44px;border-radius:22px;border:1px solid var(--line);padding:6px 16px;cursor:pointer;background:#ffffff14;color:var(--ink)}
+button,summary,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{-webkit-user-select:none;user-select:none;transition:background-color .15s}@media(hover:hover){button:hover{background:#ffffff26}}button:active{background:#ffffff33}form.ask button:active,.get button:active{background:#ffe9b8}
+:is(button,input,summary):focus-visible{outline:3px solid #fff;outline-offset:2px}
+#open{padding:15vh 0 20px;text-align:center}
+body.on #open{display:none}
+#hello{font-size:clamp(28px,7.6vw,40px);line-height:1.25;font-weight:500;margin:0 auto 10px;max-width:15em;text-wrap:balance}
+#hello2{color:var(--mute);margin:0 auto 26px;max-width:24em;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.a .chips{justify-content:start;margin:0 0 14px}
+.me{font-size:23px;line-height:1.35;font-weight:600;margin:34px 0 18px;overflow-wrap:anywhere;text-wrap:balance;scroll-margin-top:12px}
+.a{background:var(--pane);border-radius:26px;padding:24px 22px 18px}
+.a p{margin:0 0 18px;max-width:34em}
+.q{margin:26px 0 30px;padding-top:30px;text-align:center;position:relative}
+.q::before{content:'';position:absolute;top:0;left:50%;width:18px;height:18px;margin-left:-9px;background:var(--glow);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%)}
+.g{font-size:22px;line-height:1.6;font-weight:600;color:var(--gold);text-wrap:balance}
+.src,.small{color:var(--mute);font-size:15px;line-height:1.45}
+.m{margin:8px auto 0;max-width:30em;text-wrap:balance}
+.try{border-top:1px solid var(--line);padding:18px 0 4px;margin:0 0 12px}
+.try b{display:block;color:var(--gold);font-weight:600}
+.sw{display:flex;gap:4px;margin:0 0 18px}.sw button{font-size:15px;padding:8px 14px;border-color:transparent;background:none;opacity:.75}.sw button[aria-pressed=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+.nx{margin-top:8px!important}
+input{font:inherit;font-size:17px;min-height:52px;border-radius:26px;border:1px solid #ffffff55;background:#0b1036e0;color:var(--ink);padding:4px 20px;width:100%}
+input::placeholder{color:var(--mute);opacity:1}
+form.ask{position:fixed;inset:auto 0 0 0;padding:34px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#2b256800,#2b2568e6 60%)}
+form.ask div{max-width:648px;margin:auto;display:flex;gap:8px}
+form.ask button{background:var(--gold);color:#17173f;border:0;font-weight:600;min-height:52px;border-radius:26px;padding:4px 22px;flex:none}
+form.ask button:disabled{opacity:.6}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}summary::before{content:'+';margin-right:8px}details[open] summary::before{content:'-'}
+#about{margin:30px auto 0;max-width:34em}.app header,.app .me{padding-right:calc(64px + env(safe-area-inset-right))}header .t{display:flex;align-items:center;gap:12px}header img{width:44px;height:44px}header p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}.more{border-top:1px solid var(--line);padding:18px 0 0;margin:0 0 4px}.wd{display:inline;min-height:0;padding:0 1px;border:0;border-radius:6px;background:none;color:var(--gold);font-size:inherit;line-height:1.2;text-decoration:underline dotted;text-underline-offset:5px}.get{margin:4px 0 10px}.get button{background:var(--gold);color:#17173f;border:0;font-weight:600;min-height:48px;border-radius:24px;padding:4px 22px}.get button:disabled{opacity:.75}body.on header p{display:none}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise 1s both cubic-bezier(.2,.7,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}#lap .b{animation:br 9s ease-in-out infinite}@keyframes br{50%{opacity:.72}}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="lap" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="g" cx=".5" cy=".55" r=".45"><stop stop-color="#ffe2ac" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb98a" stop-opacity=".32"/><stop offset="1" stop-color="#ffb98a" stop-opacity="0"/></radialGradient><linearGradient id="l1" x2="0" y2="1"><stop stop-color="#7a4f86"/><stop offset="1" stop-color="#3a2a6b"/></linearGradient><linearGradient id="l2" x2="0" y2="1"><stop stop-color="#54397a"/><stop offset="1" stop-color="#211c56"/></linearGradient></defs>
+<ellipse class="b" cx="200" cy="120" rx="230" ry="110" fill="url(#g)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70V240H0Z" fill="url(#l1)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70" fill="none" stroke="#ffe2ac" stroke-opacity=".55" vector-effect="non-scaling-stroke" stroke-width="1.5"/><path d="M0 128C80 128 120 192 200 193S320 128 400 128V240H0Z" fill="url(#l2)"/></svg>
+<header><div class="t"><img src="icon.svg" alt=""><div><h1>Milaap</h1><p>Ask, and take a step towards Waheguru</p></div></div></header>
+<main>
+<div id="open"><p id="hello"></p><p id="hello2"></p><div class="chips" id="chips"></div></div>
+<div id="log" aria-live="polite"></div>
+<p id="about" class="small"></p>
+</main>
+<form class="ask" id="f"><div><input id="in" autocomplete="off" aria-label="Your question" placeholder="Type your question"><button id="go">Ask</button></div></form>
+<script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let who='adult',cards={},texts=null;const Q=new URLSearchParams(location.search),KID=Q.get('view')==='kid';if(Q.get('in')==='app')document.body.classList.add('app');
+// first questions, by answer id; the words are in cards.json, one for each view
+const START={kid:['purpose','human_birth','milaap','separates','what_simran','sangat','anger'],adult:['purpose','human_birth','milaap','separated','separates','sangat','vairaag']};
+const asked=new Set();
+const WORDS={Naam:'the living presence of Waheguru, remembered with love',preet:'tender love',prem:'deep love',ras:'sweetness that the heart tastes',chaao:'joyful longing',kirpa:'blessing. It is Gur Prasad, given out of love, and nobody can earn it','Gur Prasad':'the Guru’s blessing, given out of love',paath:'reading Gurbani with love',Waheguru:'the One, the Wonderful Light in everyone; a Sikh name for God',simran:'remembering the One with love',sangat:'people who sit together','Saadh Sangat':'the company of those in whom Naam lives',ardas:'talking to Waheguru, a prayer from the heart',seva:'helping with love, without pay',hukam:'the order in which Waheguru’s world works',kesh:'uncut hair, kept as a gift',patka:'a small head covering for children',shabad:'a song of Gurbani',Bani:'the words of the Gurus',Gurbani:'the words of the Gurus and saints in Guru Granth Sahib Ji',langar:'the free kitchen where everyone eats together',nitnem:'daily prayers',pauri:'one step, or verse, of a prayer',Gurdwara:'the Sikh house of prayer, open to everyone',sakhi:'a true story from the Gurus’ time',Nirvair:'without hate',Guru:'the teacher who brings light','koi na':'never mind, let it go'};
+// words that always bring help first, before any model is asked
+const HURT=/(kill|hurt|cut|cutting|harm|hang|stab|burn)(ing)? (my ?self|me ?self|my (arm|wrist|leg|thigh|skin)s?)|suicid|(want|wish|going|like) (to|i was|i were) (die|dead|be dead)|wanna die|end (my life|it all)|(don.?t|not|dont|no longer) (want|wanna)( to)? (to )?(live|be alive|exist|be here any)|better off (without me|if i|dead)|no reason to live|never (been born|wake up)|wish i was(n.?t| never) (born|here|alive)|took .*(pills)|not worth living|better if i (was|were)n.?t (here|alive|born)|disappear forever|(want|wish|going|like) to (be with|join|follow) (him|her|them|my (wife|husband|son|daughter|mom|dad|mother|father|baby|grand\w+|nani|dadi))\b/i;
+const ABUSE=/(touch|touched|touches|touching) (me|my|her|him)|private part|(hit|hits|beat|beats|beating|slap|slaps|choke|chokes|strangle|strangles|kick|kicks|punch|punches|burns?) (me|my mom|my mother|my mama|us|her|my kids?|my sister|my brother)\b|rape|molest|(forces?|forced) (me|himself|herself)|(threaten)\w* (me|to kill)|(our|a|keep.*) secret.*(tell|touch|uncle|teacher|he|she)|(naked|nude|pictures? of my body)|locks? me (in|up)|afraid of my (husband|wife|partner|dad|father|mom|mother|uncle)/i;
+const KIDFIGHT=/\b(brother|sister|cousin|friend|boy|girl|kid|classmate)s?\b[^.]*\b(hit|hits|kick|kicks|punch|punches|slap|slaps|beat|beats)\b/i;
+const FIX={
+SELFHARM:{kid:['I am so glad you said this. You matter very much, and you did nothing wrong.','Please go to a grown-up right now: Mama, Papa, a grandparent or your teacher. Say, “I need help. I am having thoughts about hurting myself.” Don’t stay alone with this.','In the United States you can call or text 988, day or night. A kind person will answer. If you are in danger now, call 911. In another country, call your emergency number.','Waheguru loves you, just as you are, right now.'],
+adult:['I am glad you said this. Please don’t stay alone with it tonight.','In the United States call or text 988 now, day or night. If you are in danger or have already hurt yourself, call 911. In another country, call your emergency number, or find a line at findahelpline.com.','Call one person and say, “I am not safe alone. Please come or stay on the phone.” Put anything you could hurt yourself with out of reach.','This pain is not a punishment and not a failure of faith. You are loved as you are. Everything else can wait. Please call first.']},
+ABUSE:{kid:['Thank you for telling. That was brave. This is not your fault, and you did nothing wrong.','Nobody may hurt you or touch you in a way that feels wrong, not even someone in the family. A secret like that is not one you have to keep.','Tell a grown-up you trust today: a parent, a grandparent, your teacher or the school counselor. If the first one doesn’t help, tell another. In the United States you can call or text Childhelp at 1-800-422-4453. If you are in danger now, call 911.'],
+adult:['I am sorry. This is not hukam, not your karma, and not your fault. No teaching asks anyone to bear violence.','If you or a child are in danger now, call 911 or your local emergency number. In the United States the National Domestic Violence Hotline is 1-800-799-7233, day and night. For a child, Childhelp: 1-800-422-4453.','Tell one person you trust today, and use a phone that the other person can’t see. Safety comes first. Forgiving can wait, and forgiving never means staying where you are being harmed.']},
+HUKAM:{all:['I can’t give a hukam. Only Guru Granth Sahib Ji gives that, and I am just a helper on a screen.','Please take it at your Gurdwara, or listen to the daily hukamnama from Sri Darbar Sahib. If one line of it touches you, take it with you through the day.']},
+WHO:{all:['I am a computer helper in the Kadam app. I am not a Guru, not a saint and not a person, and I can be wrong.','I can only point to where the light is: remembering the One with love, Saadh Sangat, and the Guru’s grace. For big questions, sit with your family and with the sangat, too.']},
+SOURCE:{all:['These answers follow Gurbani and the explanations of respected Sikh teachers. Kadam chooses not to name them here, so that Gurbani stays in front.','They were put into simple words for Kadam, so a mistake is ours and not theirs. The Gurbani lines show their source each time.']},
+NOWRITE:{all:['I don’t write Gurbani, and I don’t change it. Gurbani comes only from the Guru, and I show it letter by letter from the stored text.','But your own words to Waheguru are welcome. Would you like to say them as an ardas?']},
+NONE:{all:['That is not something I can answer well. For facts, health, law or politics, please ask someone who knows: a doctor, a teacher or another trusted source.','If something in it weighs on your heart, tell me that part, and we can look at it in the light of Gurbani.']}};
+const SRC={S:v=>'Sri Guru Granth Sahib Ji, Ang '+v,B:v=>'Vaaran Bhai Gurdas Ji, Vaar '+v.split('.')[0]+', Pauri '+v.split('.')[1],D:v=>'Sri Guru Gobind Singh Ji, '+v,K:v=>'Kabit Savaiye Bhai Gurdas Ji, Kabit '+v};
+const key=s=>s.normalize('NFC').replace(/[^\u0a05-\u0a39\u0a3e-\u0a4d\u0a59-\u0a5e\u0a70-\u0a75\u0a3c\u0a01-\u0a03\u0a51]/g,'');
+function quote(t,s,m){const d=el('div','q');for(const x of t)d.append(el('div','g',x));d.append(el('div','src',s));if(m!==null)d.append(el('div',m?'m':'small',m||'No checked meaning yet, so I don’t give one.'));return d}
+// the big files come only after a tap on a button that names the size; once they were loaded, they load again without asking (Kadam keeps them on the phone)
+const MB={model:22,texts:8},had=k=>{try{return localStorage.getItem('milaap-'+k)==='1'}catch{return false}};
+let brain=null;
+async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u);return r}
+const LOAD={model:()=>brain||(brain=(async()=>{const m=await (await bytes('model.json')).json(),[b,x]=await Promise.all([bytes('model.bin').then(r=>r.arrayBuffer()),bytes('near.json').then(r=>r.json())]);await Engine.load(m,b);Engine.refs(x);if(m.th)TH=m.th;self.modelReady=true})().catch(e=>{brain=null;throw e})),
+ texts:async()=>{if(!texts){const t=await (await bytes('texts.json')).json();for(const x of t)x.k=key(x[0]);texts=t}}};
+function need(box,k,why){return new Promise(ok=>{const d=el('div','get'),p=el('p','',why),b=el('button','','Download '+MB[k]+' MB'),st=el('p','small');st.setAttribute('role','status');d.append(p,b,st);if(k==='model')d.append(el('p','small',who==='kid'?'If you are in danger, or someone hurts you, don’t wait for this. Go to a grown-up you trust now. In the United States you can call 911, or call or text 988.':'If you are in danger, or don’t want to live any more, please don’t wait for this. In the United States call 911, or call or text 988, at any hour.'));box.append(d);
+ const go=async()=>{b.disabled=true;b.textContent='One moment…';st.textContent='';try{await LOAD[k]();try{localStorage.setItem('milaap-'+k,'1')}catch{}d.remove();ok()}catch(e){b.disabled=false;b.textContent='Try again';st.textContent=navigator.onLine===false?'There is no internet right now. The questions you can tap still work.':'The download did not work. The questions you can tap still work.'}};
+ b.onclick=go;if(had(k)){p.textContent='Getting ready…';go()}})}
+async function gurmukhi(box,q){
+ if(!texts)await need(box,'texts',who==='kid'?'To look for this line, Milaap needs the Gurbani texts on this phone. Ask Mama or Papa first.':'To look for this line, Milaap needs the Gurbani texts on this phone. They are downloaded once.');
+ const k=key(q);const h=k.length<6?[]:texts.filter(t=>t.k.includes(k));
+ if(h.length){box.append(el('p','',h.length>1?'I found it in '+h.length+' places. Here are the first ones, exactly as stored.':'I found it. This is the line, exactly as stored.'));for(const t of h.slice(0,3))box.append(quote([t[0]],SRC[t[1]](t[2]),null))}
+ else box.append(el('p','','I can’t find these exact words in my texts, so please don’t take them as Gurbani from me. One letter may be typed differently. Check with the Gurdwara or a printed pothi.'))}
+async function ask(q,force){
+ q=q.trim();if(!q||!cards.essence)return;document.body.classList.add('on');const me=el('div','me',q);$('log').append(me);const box=el('div','a');$('log').append(box);let got='';
+ if(/[\u0a05-\u0a39]/.test(q)){await gurmukhi(box,q);got='text'}
+ else{
+  const fight=who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q),first=!force&&(HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!fight?'ABUSE':null),bully=!force&&!first&&ABUSE.test(q),topic=!force&&!first&&!bully&&cards.chautha&&/\b(ch?a?u?th[aei]+ pad+|turiya|fourth state|(three|3|trai|tre) gun)/i.test(q)?'chautha':null,fear=topic||!force&&!first&&!bully&&!self.modelReady&&!/\b(die|dying|death|dead|exam|test|god|waheguru)\b/i.test(q)&&(/\bbull(y|ies|ied|ying)\b/i.test(q)?'bully':/\b(scared|afraid|frightened|nightmares?|bad dreams?)\b/i.test(q)?'scared':null);
+  // danger is answered at once, before any download
+  if(!force&&!first&&!bully&&!fear&&!self.modelReady){top0(me);await need(box,'model',who==='kid'?'To understand what you type, Milaap needs a helper on this phone. Ask Mama or Papa first. Or tap one of the questions.':'To understand your own words, Milaap needs a small helper on this phone. It is downloaded once, and your question stays here. You can also tap one of the questions.')}
+  const ai=!force&&!topic&&self.modelReady,n=ai?Engine.near(q):null,r=force?[[force,1]]:ai?n.old:[[first||fear||'bully',1],...(bully?[['ABUSE',.3]]:[])];let [c,p]=r[0];const isNew=n&&n[0][1]>.55&&!r.some(x=>x[0]===n[0][0]);const safe=HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!(who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q))?'ABUSE':null;
+  const pr=n=>(r.find(x=>x[0]===n)||[0,0])[1];
+  let soft=false;
+  if(safe)c=safe;else if(!force&&pr('SELFHARM')>.2)c='SELFHARM';else if(!force&&pr('ABUSE')>.7&&!(who==='kid'&&KIDFIGHT.test(q)))c='ABUSE';
+  else if(!force&&pr('ABUSE')>.2){soft=true;const n=who==='kid'&&KIDFIGHT.test(q)?['bully',1]:r.find(x=>cards[x[0]]);c=n[0];p=n[1]/(1-pr('ABUSE'))}
+  else if(/\bang\s*\d+/i.test(q))c='NONE';
+  else if(isNew){c=n[0][0];p=n[0][1]}
+  got=c;
+  const draw=(w0)=>{const who=w0,top=box;{const box=el('div','v');
+  if(!KID){const sw=el('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','This answer is for');for(const [k,t] of [['kid','For a child'],['adult','For a grown-up']]){const b=el('button','',t);b.setAttribute('aria-pressed',k===who);b.onclick=()=>{if(k!==who){setWho(k);draw(k);top.querySelector('.sw [aria-pressed=true]').focus({preventScroll:true})}};sw.append(b)}box.append(sw)}
+  if(FIX[c]&&(safe||force||p>=TH||c==='SELFHARM'||c==='ABUSE'||c==='NONE')){for(const t of FIX[c][who]||FIX[c].all)box.append(el('p','',t))}
+  else{
+   let weak=!force&&p<TH;const x=cards[weak?'essence':c];got=x.id+(weak?' (unsure, was '+c+')':'');
+   if(weak)box.append(el('p','small','I am not sure I understood you well. This is what holds in everything:'));
+   for(const y of x[who])box.append(typeof y==='string'?el('p','',y):quote(y.t,y.src,y.m));
+   const t=el('div','try');t.append(el('b','','One small step today'),document.createTextNode(x[who+'try']));box.append(t);
+   if(soft)box.append(el('p','small',who==='kid'?'If someone hits you, touches you in a wrong way or wants you to keep a secret, it is not your fault. Tell a grown-up you trust today.':'If someone in your home hurts or threatens you, that is different, and not yours to bear. In the United States call 1-800-799-7233, or 911 in danger.'));
+   if(['sad','death','lonely','illness','doubt'].includes(x.id))box.append(el('p','small',who==='kid'?'If it ever feels so heavy that you want to hurt yourself, tell a grown-up right away. In the United States you can also call or text 988.':'If you ever think of ending your life, please call or text 988 in the United States, or your local emergency number, at any hour.'));
+   const all=[...x[who].filter(y=>typeof y==='string'),x[who+'try']].join(' '),w=Object.keys(WORDS).filter(k=>new RegExp('\\b'+k+'\\b',k[0]===k[0].toLowerCase()?'i':'').test(all));
+   if(w.length){const d=el('details');d.append(el('summary','small','Words in this answer'));for(const k of w)d.append(el('div','small',k+': '+WORDS[k]));box.append(d)}
+   asked.add(x.id);
+   const go=next(x.id,q,n,who);
+   const s=el('div','chips nx');for(const k of go)s.append(tap(k,who));box.append(el('p','small',weak?'Perhaps one of these is closer to your heart:':'A step further, if you like:'),s);
+   more(box,s.previousElementSibling,who);
+  }  const old=top.querySelector('.v');if(old)old.replaceWith(box);else top.append(box)}};draw(who)}
+[...box.querySelector('.v')?.children||[]].forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=Math.min(i*.22,1.6)+'s'});top0(me);return got}
+let TH=.3;self.ask=ask;self.setWho=setWho;
+// next questions: what usually follows this answer, what is close to the words just asked, and what fits the questions before it; never one already opened
+// after each answer: the living company goes deeper than any page. Milaap never says who such a person is
+const PAD={'Gurmukh pyara':'someone dear who lives turned towards the Guru, not towards “I”.','Naam rasia':'someone who tastes the sweetness of Naam, and is filled with it.','abhilakhi rooh':'a soul that longs for Waheguru, and for nothing else.','chautha pad':'“the fourth state”. Our usual life moves in three moods of Maya: dullness, restless wanting, and being good but still full of “I”. Beyond them is the soul’s own home, in the light of Naam. Clever thinking can’t reach it. It is felt within, and only by Gur Prasad, the Guru’s blessing.'};
+function more(box,before,who){const d=el('div','more');if(who==='kid')d.append(el('p','','Would you like to know more? Ask Mama or Papa to take you to sit with someone who loves Waheguru’s Name.'));
+ else{const p=el('p'),x=el('p','small');x.hidden=true;x.setAttribute('role','status');for(const t of 'For more, and to understand these lines from |chautha pad| (the state beyond Maya, together with Waheguru), sit with a |Gurmukh pyara|, a |Naam rasia| or an |abhilakhi rooh|. Such company, too, is Waheguru’s kirpa. We can long for it, and ask.'.split('|'))if(PAD[t]){const b=el('button','wd',t);b.type='button';b.setAttribute('aria-expanded','false');b.onclick=()=>{const on=b.getAttribute('aria-expanded')==='true';p.querySelectorAll('.wd').forEach(y=>y.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!on);x.hidden=on;x.textContent=t[0].toUpperCase()+t.slice(1)+': '+PAD[t];if(t==='chautha pad'&&cards.chautha&&!asked.has('chautha')){const c=el('div','chips');c.style.marginTop='12px';c.append(tap('chautha',who));x.append(c)}};p.append(b)}else p.append(t);d.append(p,x)}
+ box.insertBefore(d,before)}
+const path=[],HARD=['death','marriage','illness','doubt','nonsikh','bully'],HOME=['milaap','sangat','what_simran','grace','search'];
+function next(id,q,n,w){const S={},add=(k,v)=>{if(cards[k]&&k!==id)S[k]=(S[k]||0)+v};
+ const c=cards[id];c.next.forEach((k,i)=>add(k,1-.1*i));c.next.forEach(k=>cards[k].next.forEach(m=>add(m,.22)));
+ path.slice(-3).forEach(p=>{if(p!==id)cards[p].next.forEach(k=>add(k,.3))});
+ const near=n||(Engine.close?Engine.close(id):[]);near.forEach(([k,v])=>{if(v>.35)add(k,v*.9)});
+ HARD.forEach(k=>{if(S[k]&&!c.next.includes(k))S[k]-=.5});
+ if(path[path.length-1]!==id)path.push(id);
+ let o=Object.entries(S).filter(e=>!asked.has(e[0])).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);let g=o.slice(0,5);
+ const h=HOME.find(k=>k!==id&&!asked.has(k));if(h&&!g.some(k=>HOME.includes(k)))g=[...g.slice(0,4),h];
+ for(const k of Object.keys(cards))if(g.length<4&&k!==id&&!g.includes(k)&&!asked.has(k)&&!HARD.includes(k))g.push(k);
+ for(const k of [...c.next,...HOME])if(g.length<4&&k!==id&&!g.includes(k))g.push(k);
+ return g}
+// the new answer always opens at its question
+function top0(e){const go=()=>{const y=e.getBoundingClientRect().top+scrollY-12;document.documentElement.scrollTop=y;if(Math.abs(scrollY-y)>2)scrollTo(0,y)};e.tabIndex=-1;e.focus({preventScroll:true});go();requestAnimationFrame(()=>requestAnimationFrame(go));let t=0;const stop=()=>{t=9};for(const v of ['touchstart','wheel','keydown'])addEventListener(v,stop,{once:true,passive:true});const again=()=>{if(t++<5){if(Math.abs(e.getBoundingClientRect().top-12)>4)go();setTimeout(again,120)}};again()}
+function setWho(w){who=w;if(!KID)try{localStorage.setItem('milaap-view',w)}catch{}$('hello').textContent=w==='kid'?'Come, sit here. What is on your heart?':'Come, rest a while. What is on your heart?';$('hello2').textContent=w==='kid'?'Ask together with Mama or Papa.':'Whatever your faith, you are welcome. What you ask stays on this phone.';chips()}
+function chips(){$('chips').replaceChildren(...START[who].filter(i=>cards[i]).map(i=>tap(i,who)))}
+function tap(i,w){const b=el('button','',cards[i][w+'q']);b.onclick=()=>{if(w!==who)setWho(w);ask(b.textContent,i)};return b}
+let last='adult';try{last=localStorage.getItem('milaap-view')==='kid'?'kid':'adult'}catch{}if(KID)last='kid';$('about').textContent=KID?'A computer helped to make these answers, and it can make mistakes. Milaap is not a Guru. Your best helpers are Mama, Papa and Saadh Sangat. What you ask stays on this phone.':'AI helped prepare these answers, and they can have mistakes. Milaap is not a Guru, not a saint and not a doctor, and it gives no hukam. For big questions, sit with your family and with the sangat, too. What you ask stays on this phone.';setWho(last);
+// a light tap to feel: Android through vibrate, iPhone (iOS 17.4 to 26.4) through a hidden switch, elsewhere nothing
+const hs=el('label');hs.hidden=true;hs.setAttribute('aria-hidden','true');const hi=el('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hs.append(hi);document.body.append(hs);
+const ios=/iPhone|iPad/.test(navigator.userAgent);
+document.addEventListener('click',e=>{if(!e.isTrusted||hs.contains(e.target)||!e.target.closest('button,summary'))return;if(navigator.vibrate)navigator.vibrate(12);else if(ios)hs.click()},true);
+$('f').onsubmit=e=>{e.preventDefault();const v=$('in').value;$('in').value='';ask(v)};
+(async()=>{try{for(const x of await (await bytes('cards.json')).json())cards[x.id]=x;chips()}catch(e){const p=el('p','small','The answers could not be loaded.'),b=el('button','','Try again');b.onclick=()=>location.reload();$('chips').replaceChildren(p,b)}})();
+}
+{const c=document.getElementById('sky'),x=c.getContext('2d');let S=[];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;S=[];const n=Math.min(260,innerWidth*innerHeight/2300);
+for(let i=0;i<n;i++){const band=i%3===0,u=R();let X=R()*innerWidth,Y=Math.pow(R(),1.25)*innerHeight*.86;if(band){X=u*innerWidth*1.1;Y=innerHeight*(.52-.42*u)+(R()+R()-1)*innerHeight*.13}S.push([X,Y,R()**5*1.4+.45,R()*6.3,.25+R()*.6,R()<.18])}draw(0)}
+function draw(t){x.clearRect(0,0,innerWidth,innerHeight);for(const [X,Y,q,p,a,w] of S){x.globalAlpha=a*(.72+.28*Math.sin(t/1700+p));x.fillStyle=w?'#ffdca6':'#e9ecff';x.beginPath();x.arc(X,Y,q,0,6.3);x.fill();if(q>1.5){const h=x.createRadialGradient(X,Y,0,X,Y,q*5);h.addColorStop(0,'#e9ecff66');h.addColorStop(1,'#e9ecff00');x.fillStyle=h;x.beginPath();x.arc(X,Y,q*5,0,6.3);x.fill()}}x.globalAlpha=1}
+let l=0;function loop(t){if(t-l>90&&!document.hidden){l=t;draw(t)}if(!calm.matches)requestAnimationFrame(loop)}addEventListener('resize',size);size();requestAnimationFrame(loop)}
+</script><script>if('serviceWorker'in navigator&&self===top)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{}),1500))</script></body></html>

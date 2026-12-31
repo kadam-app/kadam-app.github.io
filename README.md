@@ -40,6 +40,7 @@ It is for children who need a small push to begin. The parent holds the phone. A
 | <img src="docs/i-share.png" width="44" alt=""><br>**Vand Chhako**<br>ਵੰਡ ਛਕੋ | **Share what you have.** The child shares the treat with others. |
 | <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, with a limit for each day. |
 | <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Ten questions after a sakhi, and twelve short chapters with Gurbani. |
+| <img src="docs/i-milaap.png" width="44" alt=""><br>**Milaap**<br>ਮਿਲਾਪ | **Meeting.** [Ask what is on your heart](https://kadam-app.github.io/milaap/), and take a step towards Waheguru. One answer for the child, a deeper one for grown-ups, with Gurbani beside it. What you ask stays on your phone. |
 | <img src="docs/i-thief.png" width="44" alt=""><br>**Five thieves**<br>ਪੰਜ ਚੋਰ | **Kaam, krodh, lobh, moh, ahankar.** Wanting, anger, greed, holding on and pride. Each has a virtue that answers it. |
 
 ## Put it on your phone
