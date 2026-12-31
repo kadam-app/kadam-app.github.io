@@ -1,4 +1,4 @@
-<p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. Small good steps, every day. A free helper for Sikh parents."></a></p>
+<p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. From scrolling to Sikhi. Together with our kids. One step at a time. A free helper for Sikh parents."></a></p>
 
 <p align="center"><a href="https://kadam-app.github.io/get/#families"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="Our Kadam Sangat, all families who use Kadam, live: parents who took this step, shabash given, kadam walked, diyas lit, and the five hearts"></a></p>
 
