@@ -1,14 +1,13 @@
 <p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. Small good steps, every day. A free helper for Sikh parents."></a></p>
 
-<h3 align="center">All families together</h3>
+<p align="center"><a href="https://kadam-app.github.io/get/#families"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="All families together, live: parents who took this step, shabash given, kadam walked, diyas lit, and the five hearts"></a></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="Four live totals: phones with Kadam, shabash given, kadam walked, diyas lit"></p>
-
-<p align="center"><sub>Counted since December 29, 2026, drawn again every hour. An estimate, because the numbers come from phones.</sub></p>
+<p align="center"><sub>Counted since December 29, 2026. It is an estimate: one phone with Kadam counts as one parent. The picture is drawn again a few times a day. The <a href="https://kadam-app.github.io/get/#families">website</a> shows the newest count.</sub></p>
 
 <h2 align="center"><a href="https://kadam-app.github.io/get/">Open Kadam</a></h2>
+<p align="center"><img src="docs/made-by.webp" width="620" alt="Made by a Sikh parent and mobile software engineer with more than 15 years of experience, who has worked at Google, LinkedIn, Snap (Snapchat) and Samsung."></p>
 <p align="center">Free. No account needed. Works on iPhone, Android, tablet and computer.</p>
-<p align="center"><a href="#how-it-works">How it works</a> &nbsp;|&nbsp; <a href="#what-each-word-means">What each word means</a> &nbsp;|&nbsp; <a href="#put-it-on-your-phone">Put it on your phone</a> &nbsp;|&nbsp; <a href="#privacy-and-your-data">Privacy</a> &nbsp;|&nbsp; <a href="#help-and-ideas">Help</a></p>
+<p align="center"><a href="https://kadam-app.github.io/get/#why">Why Kadam</a> &nbsp;|&nbsp; <a href="#how-it-works">How it works</a> &nbsp;|&nbsp; <a href="#what-each-word-means">What each word means</a> &nbsp;|&nbsp; <a href="#put-it-on-your-phone">Put it on your phone</a> &nbsp;|&nbsp; <a href="#privacy-and-your-data">Privacy</a> &nbsp;|&nbsp; <a href="#help-and-ideas">Help</a></p>
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="docs/tuk-phone.webp"><img src="docs/tuk.webp" width="800" alt="ਚਰਨ ਸਰਨਿ ਗੁਰ ਏਕ ਪੈਡਾ ਜਾਇ ਚਲ ਸਤਿਗੁਰ ਕੋਟਿ ਪੈਡਾ ਆਗੇ ਹੋਇ ਲੇਤ ਹੈ । Take one step toward the Guru, and the Guru comes millions of steps to meet you. Bhai Gurdas Ji, Kabit 111"></picture></p>
 
@@ -49,8 +48,8 @@ It takes one minute.
 
 | | |
 |---|---|
-| **iPhone or iPad** | Open the [Kadam page](https://kadam-app.github.io/get/) in Safari, tap **Share**, then **Add to Home Screen** |
-| **Android** | Open the [Kadam page](https://kadam-app.github.io/get/) in Chrome and tap **Install** |
+| **iPhone or iPad** | Open the [Kadam page](https://kadam-app.github.io/get/) in Safari and tap **Install Kadam**. It shows each step with a picture |
+| **Android** | Open the [Kadam page](https://kadam-app.github.io/get/) in Chrome and tap **Install Kadam** |
 | **Computer** | Open the [Kadam page](https://kadam-app.github.io/get/) in any browser |
 
 To share it with your sangat, let them scan this:
@@ -69,7 +68,7 @@ To share it with your sangat, let them scan this:
 
 - Names, ages and shabash stay on the family's own phone.
 - **Google sign-in is a choice.** It keeps a copy in the parent's own Google Drive, in a hidden folder. Kadam can't see any other file there.
-- Once a day the app adds to the four totals above. Only numbers are sent, with no name and no code that points to a family.
+- A few times a day the app adds to the totals above: families, shabash, kadam, diyas and the five hearts. Only numbers are sent, with no name and no code that points to a family.
 - A message to us holds what the parent typed, the app version, and an email address only if they leave one.
 - Kadam has no ads of its own. Sakhis play in YouTube's player, and YouTube may show ads.
 - **An update never touches what your family saved.** Before version 1.27 went out, we updated eleven older versions to it and checked that every child, point and gift was still there. To update, tap **Settings, Update Kadam**.
@@ -85,7 +84,7 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 ## What comes next
 
 - Paath, starting with Japji Sahib
-- A test on real iPhones, which has not happened yet
+- More testing on real iPhones
 
 <details>
 <summary><b>What we read before making it</b></summary>
