@@ -31,7 +31,7 @@ It is for children who need a small push to begin. The parent holds the phone. A
 
 | Word | What it means in Kadam |
 |:-:|---|
-| <img src="docs/i-star.png" width="44" alt=""><br>**Shabash**<br>ਸ਼ਾਬਾਸ਼ | **Well done.** A star from the parent. It falls into the child's jar. Up to 20 a day. |
+| <img src="docs/i-star.png" width="44" alt=""><br>**Shabash**<br>ਸ਼ਾਬਾਸ਼ | **Well done.** A star from the parent, up to 20 a day. The laaha (the gain that stays with us) is theirs already. Shabash is only our thank you. |
 | <img src="docs/i-kadam.png" width="44" alt=""><br>**Kadam**<br>ਕਦਮ | **A step.** One good deed is one kadam, big or small. It is never spent. |
 | <img src="docs/i-diya.png" width="44" alt=""><br>**Diya**<br>ਦੀਵਾ | **A lamp.** Ten kadam light one diya. |
 | <img src="docs/i-gift.png" width="44" alt=""><br>**Padav**<br>ਪੜਾਵ | **A stop on a journey.** The jar has reached a number that the parent chose. First say shukar, then choose. |
