@@ -96,7 +96,7 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 | [Feeling good about your roots, 46 studies, 2014](https://record.umich.edu/articles/positive-feelings-about-race-ethnicity-signal-better-outcomes-minority-youth) | Linked with better self-esteem and doing better at school. So the app is openly and proudly Sikh. |
 | [American Academy of Pediatrics on children and media](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) | Watch together and talk about it. So every sakhi has a Vichar. |
 
-These studies show links, not proof. None of them tested this app.
+These studies show links, not proof. None of them tested this app. [See all the studies on the website](https://kadam-app.github.io/get/#research).
 
 </details>
 

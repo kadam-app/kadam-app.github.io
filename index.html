@@ -1952,7 +1952,7 @@ const INS=(()=>{const U=navigator.userAgent,ip=/iPad|iPhone|iPod/.test(U)||navig
     has:async()=>{try{return!!(await navigator.getInstalledRelatedApps?.())?.length}catch{return false}},
     async tap(){if(await go())return;if(inapp||other)return open('app');if(an&&!sam&&'onbeforeinstallprompt'in window){open('wait');if(await INS.has()&&mode==='wait')set('had');return}open('steps')}}})();
 /* ---------- on the phone: install, saved copies, updates, TV ---------- */
-const APPV='1.63',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const APPV='1.64',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let newer=null;
 INS.on(done=>{if(done)pref('insno',Date.now()+3e11);$('#insc')?.remove();insCard()});
 /* ask the phone to keep the data even when space runs low */
