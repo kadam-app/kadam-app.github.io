@@ -5,7 +5,7 @@
 <p align="center"><sub>Counted since December 29, 2026. It is an estimate: one phone with Kadam counts as one parent. The picture is drawn again a few times a day. The <a href="https://kadam-app.github.io/get/#families">website</a> shows the newest count.</sub></p>
 
 <h2 align="center"><a href="https://kadam-app.github.io/get/">Open Kadam</a></h2>
-<p align="center"><img src="docs/made-by.webp" width="620" alt="Made by a Sikh parent and mobile software engineer with more than 15 years of experience, who has worked at Google, LinkedIn, Snap (Snapchat) and Samsung."></p>
+<p align="center"><img src="docs/made-by.webp" width="620" alt="Made with love by a Sikh parent, with 15+ years of building mobile apps at Google, LinkedIn, Snapchat, Samsung and more."></p>
 <p align="center">Free. No account needed. Works on iPhone, Android, tablet and computer.</p>
 <p align="center"><a href="https://kadam-app.github.io/get/#why">Why Kadam</a> &nbsp;|&nbsp; <a href="#how-it-works">How it works</a> &nbsp;|&nbsp; <a href="#what-each-word-means">What each word means</a> &nbsp;|&nbsp; <a href="#put-it-on-your-phone">Put it on your phone</a> &nbsp;|&nbsp; <a href="#privacy-and-your-data">Privacy</a> &nbsp;|&nbsp; <a href="#help-and-ideas">Help</a></p>
 
@@ -103,7 +103,7 @@ These studies show links, not proof. None of them tested this app. [See all the 
 <details>
 <summary><b>Sources, rights and a few honest notes</b></summary>
 
-- Made by a Sikh parent and mobile software engineer with more than 15 years of experience, who has worked at Google, LinkedIn, Snap (Snapchat) and Samsung. None of these companies is connected with Kadam.
+- Made with love by a Sikh parent, with 15+ years of building mobile apps at Google, LinkedIn, Snapchat, Samsung and more. None of these companies is connected with Kadam.
 - Kadam is a personal project. It is not affiliated with or endorsed by any gurdwara, organization, video channel or employer.
 - The Gurmukhi comes from the open [Shabad OS database](https://github.com/shabados/database). The simple English meanings are ours, written with AI help, and can be wrong. Please learn from a knowledgeable person, and [tell us about mistakes](mailto:kadam-support@googlegroups.com).
 - The sakhis belong to their own channels. We show them through YouTube's player, under [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy), and don't copy the videos.
