@@ -1,5 +1,5 @@
 /* keeps the whole app on the phone, so it opens without internet. Videos are never touched */
-const C='seva-dfe4456c4ddc',F=["./", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "sk/love.webp", "sk/par-la.webp", "sk/par-be.webp", "sk/par-maya.webp", "f/gurmukhi-500.woff2", "f/gurmukhi-600.woff2", "f/gurmukhi-700.woff2", "f/gurmukhi-800.woff2", "f/latin-500.woff2", "f/latin-600.woff2", "f/latin-700.woff2", "f/latin-800.woff2"],P='seva-pic-3';
+const C='seva-61daf9c5071c',F=["./", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "sk/love.webp", "sk/par-la.webp", "sk/par-be.webp", "sk/par-maya.webp", "f/gurmukhi-500.woff2", "f/gurmukhi-600.woff2", "f/gurmukhi-700.woff2", "f/gurmukhi-800.woff2", "f/latin-500.woff2", "f/latin-600.woff2", "f/latin-700.woff2", "f/latin-800.woff2"],P='seva-pic-3';
 /* a picture of a sakhi or a chapter is kept when it is first seen, so nothing big downloads by itself */
 const pic=async q=>{const c=await caches.open(P),h=await c.match(q.url)||await caches.match(q.url);if(h)return h;const r=await fetch(q.url,{mode:'cors',credentials:'omit'});if(r.ok)await c.put(q.url,r.clone());return r};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'}))))));
