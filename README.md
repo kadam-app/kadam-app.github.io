@@ -1,6 +1,6 @@
 <p align="center"><a href="https://kadam-app.github.io/get/"><img src="get/cover.jpg" width="800" alt="Kadam ਕਦਮ. Small good steps, every day. A free helper for Sikh parents."></a></p>
 
-<p align="center"><a href="https://kadam-app.github.io/get/#families"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="All families together, live: parents who took this step, shabash given, kadam walked, diyas lit, and the five hearts"></a></p>
+<p align="center"><a href="https://kadam-app.github.io/get/#families"><img src="https://raw.githubusercontent.com/kadam-app/kadam-app.github.io/numbers/numbers.svg" width="800" alt="Our Kadam Sangat, all families who use Kadam, live: parents who took this step, shabash given, kadam walked, diyas lit, and the five hearts"></a></p>
 
 <p align="center"><sub>Counted since December 29, 2026. It is an estimate: one phone with Kadam counts as one parent. The picture is drawn again a few times a day. The <a href="https://kadam-app.github.io/get/#families">website</a> shows the newest count.</sub></p>
 
