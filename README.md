@@ -39,7 +39,7 @@ It is for children who need a small push to begin. The parent holds the phone. A
 | <img src="docs/i-heart.png" width="44" alt=""><br>**Five hearts**<br>ਪੰਜ ਗੁਣ | **Five virtues:** Sanjam (self-control), Daya (kindness), Santokh (enough), Dharam (what is right), Nimrata (humble). Good deeds, sakhis and Vichar fill them with red. It never goes down. |
 | <img src="docs/i-share.png" width="44" alt=""><br>**Vand Chhako**<br>ਵੰਡ ਛਕੋ | **Share what you have.** The child shares the treat with others. |
 | <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, up to five a day. A parent can change the limit. Many sakhis are first told in short pages. |
-| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Ten questions after a sakhi, and we can always go back to one. Also short chapters with Gurbani by topic: Saadh Sangat, Simran, my heart and more. |
+| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Short chapters with Gurbani by topic: Saadh Sangat, Simran, my heart and more, each with ten questions. Every sakhi has its own questions, too, and we can always go back to one. |
 | <img src="docs/i-milaap.png" width="44" alt=""><br>**Milaap**<br>ਮਿਲਾਪ | **Meeting.** [Ask what is on your heart](https://kadam-app.github.io/milaap/), and take a step towards Waheguru. One answer for the child, a deeper one for grown-ups, with Gurbani beside it. What you ask stays on your phone. |
 | <img src="docs/i-thief.png" width="44" alt=""><br>**Five thieves**<br>ਪੰਜ ਚੋਰ | **Kaam, krodh, lobh, moh, ahankar.** Wanting, anger, greed, holding on and pride. Each has a virtue that answers it. |
 
@@ -96,7 +96,7 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 | [Rewards and motivation, a review of 128 experiments, 1999](https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf) | Expected prizes can make children enjoy an activity less. Kind words did not do that. So praise comes first, treats are few, and they grow into sabar. |
 | [How long habits take, 2010](https://bps.org.uk/research-digest/how-form-habit) | About 66 days on average, for adults. Missing one day mattered little. So a missed day costs nothing. |
 | [Feeling good about your roots, 46 studies, 2014](https://record.umich.edu/articles/positive-feelings-about-race-ethnicity-signal-better-outcomes-minority-youth) | Linked with better self-esteem and doing better at school. So the app is openly and proudly Sikh. |
-| [American Academy of Pediatrics on children and media](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) | Watch together and talk about it. So every sakhi has a Vichar. |
+| [American Academy of Pediatrics on children and media](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx) | Watch together and talk about it. So every sakhi has its own questions. |
 
 These studies show links, not proof. None of them tested this app. [See all the studies on the website](https://kadam-app.github.io/get/#research).
 
