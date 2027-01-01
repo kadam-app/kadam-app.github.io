@@ -25,6 +25,8 @@ button{font:inherit;font-size:16px;line-height:1.3;min-height:44px;border-radius
 button,summary,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{-webkit-user-select:none;user-select:none;transition:background-color .15s}@media(hover:hover){button:hover{background:#ffffff26}}button:active{background:#ffffff33}form.ask button:active,.get button:active{background:#ffe9b8}
 :is(button,input,summary):focus-visible{outline:3px solid #fff;outline-offset:2px}
 #new{margin:14px 0 0;padding:12px 18px;border:1px solid var(--gold);border-radius:20px;background:#ffd98a1f;font-size:16px;line-height:1.45}#new b{display:block;color:var(--gold);font-weight:600}
+@media(max-height:620px){#new{margin-top:8px!important;padding:8px 14px!important;font-size:15px!important}#open{padding-top:12px!important}#hello{font-size:24px!important;margin-bottom:4px!important}#hello2{margin-bottom:12px!important}}
+@media(max-height:420px){#hello2,#hello{display:none}}
 #open{padding:7vh 0 20px;text-align:center}
 body.on #open{display:none}
 #hello{font-size:clamp(28px,7.6vw,40px);line-height:1.25;font-weight:500;margin:0 auto 10px;max-width:15em;text-wrap:balance}
