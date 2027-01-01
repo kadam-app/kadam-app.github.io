@@ -1352,7 +1352,7 @@ pd.addEventListener('close',()=>{cancelAnimationFrame(raf);const f=partyDone;par
 pd.addEventListener('cancel',e=>{if(!pd.classList.contains('open')){e.preventDefault();$('#tap')?.click()}});
 /* first saved, then celebrated */
 let swi=null;const buzz=n=>{try{if(navigator.vibrate)return navigator.vibrate(n);if(!/iPhone/.test(navigator.userAgent))return;if(!swi){swi=document.createElement('label');swi.setAttribute('aria-hidden','true');swi.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';swi.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(swi)}swi.click()}catch{}};
-document.addEventListener('click',e=>{if(e.target.closest('.kj')&&!e.target.closest('#wel'))return buzz(30);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset.do;if(/^(give|giveit|sitdone)$/.test(d))buzz(45);else if(b.matches('.kid,.tile,.op,.chip')||/^(dn|boost|askk|kidon|who)$/.test(d||'')||b.dataset.c==='who')buzz(20)},true);
+document.addEventListener('click',e=>{if(e.target.closest('.kj')&&!e.target.closest('#wel'))return buzz(30);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset.do;if(/^(give|giveit|sitdone)$/.test(d))buzz(45);else if(b.matches('.kid,.tile,.op,.chip')||/^(dn|boost|askk|kidon|who)$/.test(d||'')||b.dataset.c==='who')buzz(20);else if(b.closest('nav,.seg')||/^(tab|sk|milaap|open|opn|cho|day|when|oday|lock|family|settings)$/.test(d||'')||b.matches('.chips button,[aria-pressed]'))buzz(12)},true);
 const cheer=async(saved,p)=>{const was=p.kids.map(k=>kadOf(k.id));if(p.kd!==undefined&&was.some(n=>Math.floor((n+(p.kd||1))/10)>Math.floor(n/10)))p.lit=1;if(window.PWA&&!await saved)return;party(p)};
 /* the laaha line: with every samagam, else once a day, so that it is felt and not worn out */
 const laaNow=must=>{const d=new Date().toDateString();try{const seen=localStorage.getItem('kadam-laa')===d;localStorage.setItem('kadam-laa',d);return must||!seen}catch{return true}};
@@ -1945,9 +1945,9 @@ Object.assign(DO,{vvich(b){sheet.close();openCar(b.dataset.id)},vmore(){const y=
  vlim(b){const[k,n]=b.dataset.id.split('-');pluck(5);run(async()=>{for(const c of D.kids)await db.doc('kids/'+c.id).update({vlim:{...vLim(),[k]:+n}})}).then(()=>{if(sheet.open&&S.sheet)draw()})}});
 const vSay=()=>{const l=vLim();return[l.r?`${l.r} in a row`:'',l.d?`${l.d} a day`:''].filter(Boolean).join(', ')||'No limit'};
 {const set=SH.set,w=watchView;
- SH.set=q=>q.p!=='screen'?set(q):upTuk(head2(ic('sakhi'),'Sakhi limit','For everyone on this device'),PLACE.screen)+`<h3>In a row, then a ${VREST} minute break</h3>${chips([['r-1','1'],['r-2','2'],['r-3','3'],['r-0','No limit']],'r-'+vLim().r,'vlim')}<h3>In one day</h3>${chips([['d-3','3'],['d-5','5'],['d-8','8'],['d-0','No limit']],'d-'+vLim().d,'vlim')}`;
- const lim=SH.set;SH.set=q=>{const h=lim(q);if(q.p!=='more')return h;const i=h.indexOf('data-id="limit"');if(i<0)return h;const e=h.indexOf('</button>',i)+9;return h.slice(0,e)+setRow('screen',ic('sakhi'),'Sakhi limit',vSay())+h.slice(e)};
- watchView=(k,s)=>{const l=vLim(),n=vLog().n,h=w(k,s);return l.d?`<p class="vleft" role="status">${[...Array(l.d)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n>=l.d?`All ${l.d} sakhis for today are done`:n?`${n} watched today, ${l.d-n} left`:`${l.d} sakhis for today`}</span></p>`+h:h}}
+ SH.set=q=>q.p!=='screen'?set(q):upTuk(head2(ic('sakhi'),'Video limit','For everyone on this device'),PLACE.screen)+`<h3>In a row, then a ${VREST} minute break</h3>${chips([['r-1','1'],['r-2','2'],['r-3','3'],['r-0','No limit']],'r-'+vLim().r,'vlim')}<h3>In one day</h3>${chips([['d-3','3'],['d-5','5'],['d-8','8'],['d-0','No limit']],'d-'+vLim().d,'vlim')}<p class="gtx" style="margin-top:18px">This is only for videos. Vichar has no limit.</p>`;
+ const lim=SH.set;SH.set=q=>{const h=lim(q);if(q.p!=='more')return h;const i=h.indexOf('data-id="limit"');if(i<0)return h;const e=h.indexOf('</button>',i)+9;return h.slice(0,e)+setRow('screen',ic('sakhi'),'Video limit',vSay())+h.slice(e)};
+ watchView=(k,s)=>{const l=vLim(),n=vLog().n,h=w(k,s);return l.d?`<p class="vleft" role="status">${[...Array(l.d)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n>=l.d?`All ${l.d} sakhis for today are done. Vichar is always open.`:n?`${n} watched today, ${l.d-n} left`:`${l.d} sakhis for today`}</span></p>`+h:h}}
 /* ---------- how Kadam gets on the phone: the same drawn steps on the cover page and in the app. The phone's own menus are drawn new, nothing is copied from a real phone ---------- */
 const KNEW='https://kadam-app.github.io';
 const insPic=(()=>{const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`,R=(x,y,w,h,r,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,
@@ -2011,7 +2011,7 @@ const INS=(()=>{const U=navigator.userAgent,ip=/iPad|iPhone|iPod/.test(U)||navig
     async tap(){if(await go())return;if(inapp||other)return open('app');if(an&&!sam&&'onbeforeinstallprompt'in window){open('wait');if(await INS.has()&&mode==='wait')set('had');return}open('steps')}}})();
 /* ---------- on the phone: install, saved copies, updates, TV ---------- */
 /* WRAP: Kadam as an Android app for Samsung Kids (apk2). Google refuses its sign-in there, so a copy brings the children over */
-const APPV='1.87',WRAP=/ KadamApp\//.test(navigator.userAgent)&&!!window.KadamApp,standalone=WRAP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const APPV='1.88',WRAP=/ KadamApp\//.test(navigator.userAgent)&&!!window.KadamApp,standalone=WRAP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let newer=null;
 INS.on(done=>{if(done)pref('insno',Date.now()+3e11);$('#insc')?.remove();insCard()});
 /* ask the phone to keep the data even when space runs low */
