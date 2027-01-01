@@ -123,6 +123,7 @@ async function ask(q,force){
   else{
    let weak=!force&&p<TH;const x=cards[weak?'essence':c];got=x.id+(weak?' (unsure, was '+c+')':'');
    if(weak)box.append(el('p','small','I am not sure I understood you well. This is what holds in everything:'));
+   else if(n&&!soft&&p<.6&&n[0][1]<.6)box.append(el('p','small',who==='kid'?'I may not have an answer to exactly this question yet. This is the nearest one I have:':'I may not have a written answer to exactly this question. This is the nearest one I have:'));
    for(const y of x[who])box.append(typeof y==='string'?el('p','',y):quote(y.t,y.src,y.m));
    const t=el('div','try');t.append(el('b','','One small step today'),document.createTextNode(x[who+'try']));box.append(t);
    if(soft)box.append(el('p','small',who==='kid'?'If someone hits you, touches you in a wrong way or wants you to keep a secret, it is not your fault. Tell a grown-up you trust today.':'If someone in your home hurts or threatens you, that is different, and not yours to bear. In the United States call 1-800-799-7233, or 911 in danger.'));
