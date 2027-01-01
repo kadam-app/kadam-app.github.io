@@ -238,7 +238,7 @@ let last='adult';try{last=localStorage.getItem('milaap-view')==='kid'?'kid':'adu
 // a light tap to feel: Android through vibrate, iPhone (iOS 17.4 to 26.4) through a hidden switch, elsewhere nothing
 const hs=el('label');hs.hidden=true;hs.setAttribute('aria-hidden','true');const hi=el('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hs.append(hi);document.body.append(hs);
 const ios=/iPhone|iPad/.test(navigator.userAgent);
-document.addEventListener('click',e=>{if(!e.isTrusted||hs.contains(e.target)||!e.target.closest('button,summary'))return;if(navigator.vibrate)navigator.vibrate(12);else if(ios)hs.click()},true);
+document.addEventListener('click',e=>{if(!e.isTrusted||hs.contains(e.target)||!e.target.closest('button,summary'))return;if(navigator.vibrate)navigator.vibrate(25);else if(ios)hs.click()},true);
 $('f').onsubmit=e=>{e.preventDefault();const v=$('in').value;$('in').value='';ask(v)};
 (async()=>{try{for(const x of await (await bytes('cards.json')).json())cards[x.id]=x;chips()}catch(e){const p=el('p','small','The answers could not be loaded.'),b=el('button','','Try again');b.onclick=()=>location.reload();$('chips').replaceChildren(p,b)}})();
 }
