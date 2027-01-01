@@ -24,7 +24,8 @@ main{max-width:680px;margin:auto;padding:10px 20px 170px}
 button{font:inherit;font-size:16px;line-height:1.3;min-height:44px;border-radius:22px;border:1px solid var(--line);padding:6px 16px;cursor:pointer;background:#ffffff14;color:var(--ink)}
 button,summary,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{-webkit-user-select:none;user-select:none;transition:background-color .15s}@media(hover:hover){button:hover{background:#ffffff26}}button:active{background:#ffffff33}form.ask button:active,.get button:active{background:#ffe9b8}
 :is(button,input,summary):focus-visible{outline:3px solid #fff;outline-offset:2px}
-#open{padding:15vh 0 20px;text-align:center}
+#new{margin:14px 0 0;padding:12px 18px;border:1px solid var(--gold);border-radius:20px;background:#ffd98a1f;font-size:16px;line-height:1.45}#new b{display:block;color:var(--gold);font-weight:600}
+#open{padding:7vh 0 20px;text-align:center}
 body.on #open{display:none}
 #hello{font-size:clamp(28px,7.6vw,40px);line-height:1.25;font-weight:500;margin:0 auto 10px;max-width:15em;text-wrap:balance}
 #hello2{color:var(--mute);margin:0 auto 26px;max-width:24em;text-wrap:balance}
@@ -57,6 +58,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}summary::
 <ellipse class="b" cx="200" cy="120" rx="230" ry="110" fill="url(#g)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70V240H0Z" fill="url(#l1)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70" fill="none" stroke="#ffe2ac" stroke-opacity=".55" vector-effect="non-scaling-stroke" stroke-width="1.5"/><path d="M0 128C80 128 120 192 200 193S320 128 400 128V240H0Z" fill="url(#l2)"/></svg>
 <header><div class="t"><img src="icon.svg" alt=""><div><h1>Milaap</h1><p>Ask, and take a step towards Waheguru</p></div></div></header>
 <main>
+<p id="new" role="note"></p>
 <div id="open"><p id="hello"></p><p id="hello2"></p><div class="chips" id="chips"></div></div>
 <div id="log" aria-live="polite"></div>
 <p id="about" class="small"></p>
@@ -191,7 +193,7 @@ function top0(e){const go=()=>{const y=e.getBoundingClientRect().top+scrollY-12;
 function setWho(w){who=w;if(!KID)try{localStorage.setItem('milaap-view',w)}catch{}$('hello').textContent=w==='kid'?'Come, sit here. What is on your heart?':'Come, rest a while. What is on your heart?';$('hello2').textContent=w==='kid'?'Ask together with Mama or Papa.':'Whatever your faith, you are welcome. What you ask stays on this phone.';chips()}
 function chips(){$('chips').replaceChildren(...START[who].filter(i=>cards[i]).map(i=>tap(i,who)))}
 function tap(i,w){const b=el('button','',cards[i][w+'q']);b.onclick=()=>{if(w!==who)setWho(w);ask(b.textContent,i)};return b}
-let last='adult';try{last=localStorage.getItem('milaap-view')==='kid'?'kid':'adult'}catch{}if(KID)last='kid';$('about').textContent=KID?'A computer helped to make these answers, and it can make mistakes. Milaap is not a Guru. Your best helpers are Mama, Papa and Saadh Sangat. What you ask stays on this phone.':'AI helped prepare these answers, and they can have mistakes. Milaap is not a Guru, not a saint and not a doctor, and it gives no hukam. For big questions, sit with your family and with the sangat, too. What you ask stays on this phone.';setWho(last);
+let last='adult';try{last=localStorage.getItem('milaap-view')==='kid'?'kid':'adult'}catch{}if(KID)last='kid';$('new').append(el('b','','We are still improving Milaap'),document.createTextNode(KID?'It is new, and some answers may not fit your question yet. It will get better, so come back and ask again!':'It is new, and some answers may not fit your question yet. Better answers are on the way, so please come back and ask again.'));$('about').textContent=KID?'A computer helped to make these answers, and it can make mistakes. Milaap is not a Guru. Your best helpers are Mama, Papa and Saadh Sangat. What you ask stays on this phone.':'AI helped prepare these answers, and they can have mistakes. Milaap is not a Guru, not a saint and not a doctor, and it gives no hukam. For big questions, sit with your family and with the sangat, too. What you ask stays on this phone.';setWho(last);
 // a light tap to feel: Android through vibrate, iPhone (iOS 17.4 to 26.4) through a hidden switch, elsewhere nothing
 const hs=el('label');hs.hidden=true;hs.setAttribute('aria-hidden','true');const hi=el('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hs.append(hi);document.body.append(hs);
 const ios=/iPhone|iPad/.test(navigator.userAgent);
