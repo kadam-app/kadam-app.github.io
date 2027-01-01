@@ -132,7 +132,7 @@ async function gurmukhi(box,q){
  if(h.length){box.append(el('p','',h.length>1?'I found it in '+h.length+' places. Here are the first ones, exactly as stored.':'I found it. This is the line, exactly as stored.'));for(const t of h.slice(0,3))box.append(quote([t[0]],SRC[t[1]](t[2]),null))}
  else box.append(el('p','','I can’t find these exact words in my texts, so please don’t take them as Gurbani from me. One letter may be typed differently. Check with the Gurdwara or a printed pothi.'))}
 // words that say plainly what a question is about
-const KW=[['gurdwara',/\b(gurdwar\w*|orange flag|gurudwar\w*|nishan sahib|darbar sahib|golden temple)\b/i],
+const KW=[['prem',/\b(bhagti|bhakti|prem|brides?)\b|\blove (for )?(waheguru|god)\b|\bwaheguru\b (is |be |as )?(like )?(a |my |our |your )*(best )?(friend|mom|mother|mama|dad|father|papa|brother)\b/i],['gurdwara',/\b(gurdwar\w*|orange flag|gurudwar\w*|nishan sahib|darbar sahib|golden temple)\b/i],
  ['langar',/\b(langar|parshad|prashad|halwa)\b/i],
  ['kirtan',/\b(kirtan|tabla|harmonium|vaja)\b/i],
  ['bani',/\b(nitnem|japji|jap ji|paath|gurbani|rehras|sohila|sukhmani|mool mantar|gurmukhi|banis?)\b/i],
