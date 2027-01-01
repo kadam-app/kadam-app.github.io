@@ -52,3 +52,8 @@ function rank(m){const d=384,b={};
   const n=Object.entries(b).sort((a,b)=>b[1]-a[1]);return n}
 return{load,run,tok,refs,near,close}})();
 if(typeof module!=='undefined')module.exports=self.Engine;
+// the same file also runs beside the page (as a worker), so that the page never freezes while a question is being understood
+if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)self.onmessage=async({data:d})=>{try{let ok;
+  if(d.m){const m=JSON.parse(d.m),x=JSON.parse(d.x);await Engine.load(m,d.b);Engine.refs(x);const close={};for(const id of new Set(x.id))close[id]=Engine.close(id).slice(0,14);ok={th:m.th,close}}
+  else{const n=Engine.near(d.q);ok={n:[...n],old:[...n.old]}}
+  self.postMessage({i:d.i,ok})}catch(e){self.postMessage({i:d.i,e:String(e)})}};

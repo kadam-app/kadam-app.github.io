@@ -53,11 +53,28 @@ form.ask button{background:var(--gold);color:#17173f;border:0;font-weight:600;mi
 form.ask button:disabled{opacity:.6}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}summary::before{content:'+';margin-right:8px}details[open] summary::before{content:'-'}
 #about{margin:30px auto 0;max-width:34em}.app header,.app .me{padding-right:calc(64px + env(safe-area-inset-right))}header .t{display:flex;align-items:center;gap:12px}header img{width:44px;height:44px}header p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}.more{border-top:1px solid var(--line);padding:18px 0 0;margin:0 0 4px}.wd{display:inline;min-height:0;padding:0 1px;border:0;border-radius:6px;background:none;color:var(--gold);font-size:inherit;line-height:1.2;text-decoration:underline dotted;text-underline-offset:5px}.get{margin:4px 0 10px}.get button{background:var(--gold);color:#17173f;border:0;font-weight:600;min-height:48px;border-radius:24px;padding:4px 22px}.get button:disabled{opacity:.75}body.on header p{display:none}
-@media(prefers-reduced-motion:no-preference){.rise{animation:rise 1s both cubic-bezier(.2,.7,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}#lap .b{animation:br 9s ease-in-out infinite}@keyframes br{50%{opacity:.72}}}
+#lap svg{position:absolute;inset:0;width:100%;height:100%}#lap .b{position:absolute;left:-8%;top:10px;width:116%;height:220px;background:radial-gradient(45% 45% at 50% 55%,#ffe2acd9,#ffb98a52 45%,#ffb98a00)}
+.tw{position:fixed;left:0;top:0;width:100%;z-index:-2;pointer-events:none}#sky{height:100%}
+button{transition:transform .22s cubic-bezier(.3,1.5,.5,1),background-color .2s,color .2s,border-color .2s}button:active:not(:disabled){transform:scale(.955);transition-duration:.07s}.wd:active{transform:none!important}
+.a{border:1px solid #ffffff12}
+.q{background:radial-gradient(closest-side,#ffcf871a,#ffcf8700)}
+.sw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:0;padding:4px;border-radius:26px;background:#00000038;max-width:100%}.sw::before{content:'';position:absolute;inset:4px 50% 4px 4px;border-radius:22px;background:var(--gold);transition:transform .38s cubic-bezier(.3,1.25,.5,1)}.sw[data-w=adult]::before{transform:translateX(100%)}
+.sw button{position:relative;border:0;opacity:1;color:var(--mute);padding:8px 16px}.sw button[aria-pressed=true]{color:#17173f;font-weight:600}.sw button:active{background:none!important}
+input{transition:border-color .25s,box-shadow .25s}input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px #ffd98a2e}
+form.ask{background:linear-gradient(#1d1a5200,#1d1a52 46%)!important}
+#chips{min-height:200px;align-content:start}
+.think{display:flex;align-items:center;gap:12px;color:var(--mute);margin:0}.think i{width:20px;height:20px;flex:none;background:var(--glow);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%)}
+.get button{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px)}.rv.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .75s cubic-bezier(.2,.8,.3,1)}
+#hello,#hello2,#new{animation:rise .9s both cubic-bezier(.2,.8,.3,1)}#hello2{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#open{transition:opacity .17s,transform .17s}#open.bye{opacity:0;transform:translateY(-10px);pointer-events:none}.me{animation:rise .5s both cubic-bezier(.2,.8,.3,1)}
+#lap .b{will-change:opacity;animation:br 9s ease-in-out infinite}@keyframes br{50%{opacity:.68}}
+.tw{will-change:opacity;animation:tw 4.5s ease-in-out infinite alternate}.t1{animation-duration:6.2s;animation-delay:-2s}.t2{animation-duration:7.9s;animation-delay:-5s}@keyframes tw{from{opacity:1}to{opacity:.42}}
+.think i{animation:th 1.5s ease-in-out infinite}@keyframes th{50%{transform:scale(.55) rotate(45deg);opacity:.5}}}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<svg id="lap" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="g" cx=".5" cy=".55" r=".45"><stop stop-color="#ffe2ac" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb98a" stop-opacity=".32"/><stop offset="1" stop-color="#ffb98a" stop-opacity="0"/></radialGradient><linearGradient id="l1" x2="0" y2="1"><stop stop-color="#7a4f86"/><stop offset="1" stop-color="#3a2a6b"/></linearGradient><linearGradient id="l2" x2="0" y2="1"><stop stop-color="#54397a"/><stop offset="1" stop-color="#211c56"/></linearGradient></defs>
-<ellipse class="b" cx="200" cy="120" rx="230" ry="110" fill="url(#g)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70V240H0Z" fill="url(#l1)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70" fill="none" stroke="#ffe2ac" stroke-opacity=".55" vector-effect="non-scaling-stroke" stroke-width="1.5"/><path d="M0 128C80 128 120 192 200 193S320 128 400 128V240H0Z" fill="url(#l2)"/></svg>
+<div id="lap" aria-hidden="true"><div class="b"></div><svg viewBox="0 0 400 240" preserveAspectRatio="none"><defs><linearGradient id="l1" x2="0" y2="1"><stop stop-color="#7a4f86"/><stop offset="1" stop-color="#3a2a6b"/></linearGradient><linearGradient id="l2" x2="0" y2="1"><stop stop-color="#54397a"/><stop offset="1" stop-color="#211c56"/></linearGradient></defs>
+<path d="M0 70C70 62 110 150 200 152S330 62 400 70V240H0Z" fill="url(#l1)"/><path d="M0 70C70 62 110 150 200 152S330 62 400 70" fill="none" stroke="#ffe2ac" stroke-opacity=".55" vector-effect="non-scaling-stroke" stroke-width="1.5"/><path d="M0 128C80 128 120 192 200 193S320 128 400 128V240H0Z" fill="url(#l2)"/></svg></div>
 <header><div class="t"><img src="icon.svg" alt=""><div><h1>Milaap</h1><p>Ask, and take a step towards Waheguru</p></div></div></header>
 <main>
 <p id="new" role="note"></p>
@@ -96,10 +113,18 @@ function quote(t,s,m){const d=el('div','q');for(const x of t)d.append(el('div','
 const MB={model:22,texts:8},had=k=>{try{return localStorage.getItem('milaap-'+k)==='1'}catch{return false}};
 let brain=null;
 async function bytes(u){const r=await fetch(u);if(!r.ok)throw Error(u);return r}
-const LOAD={model:()=>brain||(brain=(async()=>{const m=await (await bytes('model.json')).json(),[b,x]=await Promise.all([bytes('model.bin').then(r=>r.arrayBuffer()),bytes('near.json').then(r=>r.json())]);await Engine.load(m,b);Engine.refs(x);if(m.th)TH=m.th;self.modelReady=true})().catch(e=>{brain=null;throw e})),
+let CLOSE={},prog=null;
+const Mind=(()=>{let w=null,c=0;const P={},end=e=>{for(const k in P){P[k][1](e);delete P[k]}w=null;brain=null;self.modelReady=false};
+ const call=(d,t)=>new Promise((ok,no)=>{P[++c]=[ok,no];w.postMessage({i:c,...d},t||[])});
+ return{load:async(m,b,x)=>{try{w=new Worker('engine.js')}catch{const k=JSON.parse(m);await Engine.load(k,b);Engine.refs(JSON.parse(x));return{th:k.th,close:{}}}
+   w.onmessage=({data:d})=>{const p=P[d.i];delete P[d.i];if(p)d.e?p[1](Error(d.e)):p[0](d.ok)};w.onerror=e=>end(Error(e.message||'worker'));return call({m,b,x},[b])},
+  near:async q=>{if(!w)return Engine.near(q);const a=await call({q}),n=a.n;n.old=a.old;return n}}})();
+// a big file, with its progress in percent
+async function big(u,size){const r=await bytes(u);if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),a=[];let n=0;for(;;){const {value,done}=await rd.read();if(done)break;a.push(value);n+=value.length;if(prog)prog(Math.min(99,Math.floor(n/size*100)))}const b=new Uint8Array(n);let o=0;for(const x of a){b.set(x,o);o+=x.length}return b.buffer}
+const LOAD={model:()=>brain||(brain=(async()=>{const [m,x,b]=await Promise.all([bytes('model.json').then(r=>r.text()),bytes('near.json').then(r=>r.text()),big('model.bin',21704136)]);const z=await Mind.load(m,b,x);if(z.th)TH=z.th;CLOSE=z.close;self.modelReady=true})().catch(e=>{brain=null;throw e})),
  texts:async()=>{if(!texts){const t=await (await bytes('texts.json')).json();for(const x of t)x.k=key(x[0]);texts=t}}};
 function need(box,k,why){return new Promise(ok=>{const d=el('div','get'),p=el('p','',why),b=el('button','','Download '+MB[k]+' MB'),st=el('p','small');st.setAttribute('role','status');d.append(p,b,st);if(k==='model')d.append(el('p','small',who==='kid'?'If you are in danger, or someone hurts you, don’t wait for this. Go to a grown-up you trust now. In the United States you can call 911, or call or text 988.':'If you are in danger, or don’t want to live any more, please don’t wait for this. In the United States call 911, or call or text 988, at any hour.'));box.append(d);
- const go=async()=>{b.disabled=true;b.textContent='One moment…';st.textContent='';try{await LOAD[k]();try{localStorage.setItem('milaap-'+k,'1')}catch{}d.remove();ok()}catch(e){b.disabled=false;b.textContent='Try again';st.textContent=navigator.onLine===false?'There is no internet right now. The questions you can tap still work.':'The download did not work. The questions you can tap still work.'}};
+ const go=async()=>{b.disabled=true;b.textContent='One moment…';st.textContent='';if(k==='model')prog=n=>{b.textContent=had(k)?'Getting ready… '+n+'%':'Downloading… '+n+'%'};try{await LOAD[k]();prog=null;try{localStorage.setItem('milaap-'+k,'1')}catch{}d.remove();ok()}catch(e){b.disabled=false;b.textContent='Try again';st.textContent=navigator.onLine===false?'There is no internet right now. The questions you can tap still work.':'The download did not work. The questions you can tap still work.'}};
  b.onclick=go;if(had(k)){p.textContent='Getting ready…';go()}})}
 async function gurmukhi(box,q){
  if(!texts)await need(box,'texts',who==='kid'?'To look for this line, Milaap needs the Gurbani texts on this phone. Ask Mama or Papa first.':'To look for this line, Milaap needs the Gurbani texts on this phone. They are downloaded once.');
@@ -137,13 +162,15 @@ const KW=[['gurdwara',/\b(gurdwar\w*|orange flag|gurudwar\w*|nishan sahib|darbar
 // the answer for a question: nearest example question, a little of the older guesser, and plain words
 function choose(q,n,old){const s={};for(const [i,v] of n)s[i]=Math.max(s[i]||0,v);for(const [i,v] of old)s[i]=(s[i]??.2)+.2*v;for(const i of new Set(KW.filter(k=>k[1].test(q)).map(k=>k[0])))s[i]=(s[i]??.25)+.25;const o=Object.keys(s).sort((a,b)=>s[b]-s[a]),c=o[0];return [c,Math.min(1,s[c]),o.slice(1).filter(k=>cards[k]&&s[k]>.3).slice(0,3)]}
 async function ask(q,force){
- q=q.trim();if(!q||!cards.essence)return;document.body.classList.add('on');const me=el('div','me',q);$('log').append(me);const box=el('div','a');$('log').append(box);let got='';
+ q=q.trim();if(!q||!cards.essence)return;if(!document.body.classList.contains('on')&&!calm.matches){$('open').classList.add('bye');await new Promise(r=>setTimeout(r,170))}document.body.classList.add('on');const me=el('div','me',q);$('log').append(me);const box=el('div','a');$('log').append(box);let got='';
  if(/[\u0a05-\u0a39]/.test(q)){await gurmukhi(box,q);got='text'}
  else{
   const fight=who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q),first=!force&&(HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!fight?'ABUSE':null),bully=!force&&!first&&ABUSE.test(q),topic=!force&&!first&&!bully&&cards.chautha&&/\b(ch?a?u?th[aei]+ pad+|turiya|fourth state|(three|3|trai|tre) gun)/i.test(q)?'chautha':null,fear=topic||!force&&!first&&!bully&&!self.modelReady&&!/\b(die|dying|death|dead|exam|test|god|waheguru)\b/i.test(q)&&(/\bbull(y|ies|ied|ying)\b/i.test(q)?'bully':/\b(scared|afraid|frightened|nightmares?|bad dreams?)\b/i.test(q)?'scared':null);
   // danger is answered at once, before any download
   if(!force&&!first&&!bully&&!fear&&!self.modelReady){top0(me);await need(box,'model',who==='kid'?'To understand what you type, Milaap needs a helper on this phone. Ask Mama or Papa first. Or tap one of the questions.':'To understand your own words, Milaap needs a small helper on this phone. It is downloaded once, and your question stays here. You can also tap one of the questions.')}
-  const ai=!force&&!topic&&self.modelReady,n=ai?Engine.near(q):null,r=force?[[force,1]]:ai?n.old:[[first||fear||'bully',1],...(bully?[['ABUSE',.3]]:[])];let [c,p]=r[0];const mix=n&&choose(q,n,r);const safe=HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!(who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q))?'ABUSE':null;
+  const ai=!force&&!topic&&self.modelReady;let n=null;
+  if(ai&&!first){const t=el('p','think');t.append(el('i'),document.createTextNode('One moment…'));t.setAttribute('role','status');const k=setTimeout(()=>box.append(t),140);top0(me);n=await Mind.near(q).catch(()=>null);clearTimeout(k);t.remove()}
+  const r=force?[[force,1]]:n?n.old:ai&&!first?[['essence',.1]]:[[first||fear||'bully',1],...(bully?[['ABUSE',.3]]:[])];let [c,p]=r[0];const mix=n&&choose(q,n,r);const safe=HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!(who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q))?'ABUSE':null;
   const pr=n=>(r.find(x=>x[0]===n)||[0,0])[1];
   let soft=false;
   const same=n&&n[0][1]>.93&&cards[n[0][0]];if(safe)c=safe;else if(same){c=n[0][0];p=n[0][1]}else if(!force&&pr('SELFHARM')>.2)c='SELFHARM';else if(!force&&pr('ABUSE')>.7&&!(who==='kid'&&KIDFIGHT.test(q)))c='ABUSE';
@@ -152,7 +179,7 @@ async function ask(q,force){
   else if(mix)[c,p]=mix;
   got=c;
   const draw=(w0)=>{const who=w0,top=box;{const box=el('div','v');
-  if(!KID){const sw=el('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','This answer is for');for(const [k,t] of [['kid','For a child'],['adult','For a grown-up']]){const b=el('button','',t);b.setAttribute('aria-pressed',k===who);b.onclick=()=>{if(k!==who){setWho(k);draw(k);top.querySelector('.sw [aria-pressed=true]').focus({preventScroll:true})}};sw.append(b)}box.append(sw)}
+  if(!KID){const sw=el('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','This answer is for');for(const [k,t] of [['kid','For a child'],['adult','For a grown-up']]){const b=el('button','',t);b.setAttribute('aria-pressed',k===who);b.onclick=()=>{if(k!==who){setWho(k);draw(k);reveal(top.querySelector('.v'),1);top.querySelector('.sw [aria-pressed=true]').focus({preventScroll:true})}};sw.append(b)}box.append(sw);pill(sw,top,who)}
   if(FIX[c]&&(safe||force||p>=TH||c==='SELFHARM'||c==='ABUSE'||c==='NONE')){for(const t of FIX[c][who]||FIX[c].all)box.append(el('p','',t))}
   else{
    let weak=!force&&p<(mix?.4:TH);const x=cards[weak?'essence':c];got=x.id+(weak?' (unsure, was '+c+')':'');
@@ -170,7 +197,7 @@ async function ask(q,force){
    const s=el('div','chips nx');for(const k of go)s.append(tap(k,who));box.append(el('p','small',weak?'Perhaps one of these is closer to your heart:':'A step further, if you like:'),s);
    more(box,s.previousElementSibling,who);
   }  const old=top.querySelector('.v');if(old)old.replaceWith(box);else top.append(box)}};draw(who)}
-[...box.querySelector('.v')?.children||[]].forEach((e,i)=>{e.classList.add('rise');e.style.animationDelay=Math.min(i*.22,1.6)+'s'});top0(me);return got}
+if(!['SELFHARM','ABUSE'].includes(got))reveal(box.querySelector('.v'));top0(me);return got}
 let TH=.3;self.ask=ask;self.setWho=setWho;
 // next questions: what usually follows this answer, what is close to the words just asked, and what fits the questions before it; never one already opened
 // after each answer: the living company goes deeper than any page. Milaap never says who such a person is
@@ -182,7 +209,7 @@ const path=[],HARD=['death','marriage','illness','doubt','nonsikh','bully'],HOME
 function next(id,q,n,w){const S={},add=(k,v)=>{if(cards[k]&&k!==id)S[k]=(S[k]||0)+v};
  const c=cards[id];c.next.forEach((k,i)=>add(k,1-.1*i));c.next.forEach(k=>cards[k].next.forEach(m=>add(m,.22)));
  path.slice(-3).forEach(p=>{if(p!==id)cards[p].next.forEach(k=>add(k,.3))});
- const near=n||(Engine.close?Engine.close(id):[]);near.forEach(([k,v])=>{if(v>.35)add(k,v*.9)});
+ const near=n||CLOSE[id]||[];near.forEach(([k,v])=>{if(v>.35)add(k,v*.9)});
  HARD.forEach(k=>{if(S[k]&&!c.next.includes(k))S[k]-=.5});
  if(path[path.length-1]!==id)path.push(id);
  let o=Object.entries(S).filter(e=>!asked.has(e[0])).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);let g=o.slice(0,5);
@@ -191,9 +218,21 @@ function next(id,q,n,w){const S={},add=(k,v)=>{if(cards[k]&&k!==id)S[k]=(S[k]||0
  for(const k of [...c.next,...HOME])if(g.length<4&&k!==id&&!g.includes(k))g.push(k);
  return g}
 // the new answer always opens at its question
-function top0(e){const go=()=>{const y=e.getBoundingClientRect().top+scrollY-12;document.documentElement.scrollTop=y;if(Math.abs(scrollY-y)>2)scrollTo(0,y)};e.tabIndex=-1;e.focus({preventScroll:true});go();requestAnimationFrame(()=>requestAnimationFrame(go));let t=0;const stop=()=>{t=9};for(const v of ['touchstart','wheel','keydown'])addEventListener(v,stop,{once:true,passive:true});const again=()=>{if(t++<5){if(Math.abs(e.getBoundingClientRect().top-12)>4)go();setTimeout(again,120)}};again()}
+function top0(e){const off=()=>e.getBoundingClientRect().top-12,go=()=>{const y=off()+scrollY;document.documentElement.scrollTop=y;if(Math.abs(scrollY-y)>2)scrollTo(0,y)};e.tabIndex=-1;e.focus({preventScroll:true});
+ document.body.style.minHeight=Math.ceil(off()+scrollY+innerHeight)+'px'; // room, so that the question can always reach the top
+ let t=0,was=null,ok=0;const stop=()=>{t=99};for(const v of ['touchstart','wheel','keydown'])addEventListener(v,stop,{once:true,passive:true});
+ if(calm.matches||Math.abs(off())<4)go();else scrollTo({top:off()+scrollY,behavior:'smooth'});
+ // once it rests, correct it if the keyboard or a picture moved it
+ const again=()=>{if(t++>14)return;const y=scrollY;if(y===was){if(Math.abs(off())>4){go();ok=0}else if(++ok>4)return}was=y;setTimeout(again,110)};setTimeout(again,110)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// each part of an answer comes up softly when it comes into view
+const seen=self.IntersectionObserver?new IntersectionObserver(l=>{let i=0;for(const x of l)if(x.isIntersecting){const e=x.target;seen.unobserve(e);e.style.transitionDelay=Math.min(i++*(e.quick?35:90),540)+'ms';e.classList.add('in');setTimeout(()=>{e.classList.remove('rv','in');e.style.transitionDelay=''},1500)}},{rootMargin:'0px 0px 8% 0px'}):null;
+function reveal(v,quick){if(!v||!seen||calm.matches)return;for(const e of v.children)if(!e.classList.contains('sw')){e.quick=quick;e.classList.add('rv');seen.observe(e)}}
+// the gold pill glides from the view that was open to the new one
+function pill(sw,top,w){sw.dataset.w=top.dataset.w||w;top.dataset.w=w;requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.dataset.w=w}))}
 function setWho(w){who=w;if(!KID)try{localStorage.setItem('milaap-view',w)}catch{}$('hello').textContent=w==='kid'?'Come, sit here. What is on your heart?':'Come, rest a while. What is on your heart?';$('hello2').textContent=w==='kid'?'Ask together with Mama or Papa.':'Whatever your faith, you are welcome. What you ask stays on this phone.';chips()}
-function chips(){$('chips').replaceChildren(...START[who].filter(i=>cards[i]).map(i=>tap(i,who)))}
+let came=false;
+function chips(){$('chips').replaceChildren(...START[who].filter(i=>cards[i]).map(i=>tap(i,who)));if(!came&&cards.essence){came=true;reveal($('chips'))}}
 function tap(i,w){const b=el('button','',cards[i][w+'q']);b.onclick=()=>{if(w!==who)setWho(w);ask(b.textContent,i)};return b}
 let last='adult';try{last=localStorage.getItem('milaap-view')==='kid'?'kid':'adult'}catch{}if(KID)last='kid';$('new').append(el('b','','We are still improving Milaap'),document.createTextNode(KID?'It is new, and some answers may not fit your question yet. It will get better, so come back and ask again!':'It is new, and some answers may not fit your question yet. Better answers are on the way, so please come back and ask again.'));$('about').textContent=KID?'A computer helped to make these answers, and it can make mistakes. Milaap is not a Guru. Your best helpers are Mama, Papa and Saadh Sangat. What you ask stays on this phone.':'AI helped prepare these answers, and they can have mistakes. Milaap is not a Guru, not a saint and not a doctor, and it gives no hukam. For big questions, sit with your family and with the sangat, too. What you ask stays on this phone.';setWho(last);
 // a light tap to feel: Android through vibrate, iPhone (iOS 17.4 to 26.4) through a hidden switch, elsewhere nothing
@@ -203,10 +242,11 @@ document.addEventListener('click',e=>{if(!e.isTrusted||hs.contains(e.target)||!e
 $('f').onsubmit=e=>{e.preventDefault();const v=$('in').value;$('in').value='';ask(v)};
 (async()=>{try{for(const x of await (await bytes('cards.json')).json())cards[x.id]=x;chips()}catch(e){const p=el('p','small','The answers could not be loaded.'),b=el('button','','Try again');b.onclick=()=>location.reload();$('chips').replaceChildren(p,b)}})();
 }
-{const c=document.getElementById('sky'),x=c.getContext('2d');let S=[];
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;S=[];const n=Math.min(260,innerWidth*innerHeight/2300);
-for(let i=0;i<n;i++){const band=i%3===0,u=R();let X=R()*innerWidth,Y=Math.pow(R(),1.25)*innerHeight*.86;if(band){X=u*innerWidth*1.1;Y=innerHeight*(.52-.42*u)+(R()+R()-1)*innerHeight*.13}S.push([X,Y,R()**5*1.4+.45,R()*6.3,.25+R()*.6,R()<.18])}draw(0)}
-function draw(t){x.clearRect(0,0,innerWidth,innerHeight);for(const [X,Y,q,p,a,w] of S){x.globalAlpha=a*(.72+.28*Math.sin(t/1700+p));x.fillStyle=w?'#ffdca6':'#e9ecff';x.beginPath();x.arc(X,Y,q,0,6.3);x.fill();if(q>1.5){const h=x.createRadialGradient(X,Y,0,X,Y,q*5);h.addColorStop(0,'#e9ecff66');h.addColorStop(1,'#e9ecff00');x.fillStyle=h;x.beginPath();x.arc(X,Y,q*5,0,6.3);x.fill()}}x.globalAlpha=1}
-let l=0;function loop(t){if(t-l>90&&!document.hidden){l=t;draw(t)}if(!calm.matches)requestAnimationFrame(loop)}addEventListener('resize',size);size();requestAnimationFrame(loop)}
+{const sky=document.getElementById('sky'),TW=[0,1,2].map(i=>{const c=document.createElement('canvas');c.className='tw t'+i;c.setAttribute('aria-hidden','true');sky.after(c);return c});let W0=0,H0=0;
+function size(){const W=innerWidth,H=innerHeight;if(W===W0&&H<=H0&&H0-H<260)return;W0=W;H0=H;const d=Math.min(devicePixelRatio||1,2);let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;
+ const X=[sky,...TW].map(c=>{c.width=W*d;c.height=H*d;c.style.height=H+'px';const x=c.getContext('2d');x.scale(d,d);return x});
+ for(let i=0,n=Math.min(260,W*H/2300);i<n;i++){const band=i%3===0,u=R();let x=R()*W,y=Math.pow(R(),1.25)*H*.86;if(band){x=u*W*1.1;y=H*(.52-.42*u)+(R()+R()-1)*H*.13}
+  const q=R()**5*1.4+.45,a=.25+R()*.6,w=R()<.18,c=q>.8||i%4===0?X[1+i%3]:X[0];c.globalAlpha=a;c.fillStyle=w?'#ffdca6':'#e9ecff';c.beginPath();c.arc(x,y,q,0,6.3);c.fill();
+  if(q>1.5){const h=c.createRadialGradient(x,y,0,x,y,q*5);h.addColorStop(0,'#e9ecff66');h.addColorStop(1,'#e9ecff00');c.fillStyle=h;c.beginPath();c.arc(x,y,q*5,0,6.3);c.fill()}}}
+addEventListener('resize',size);size()}
 </script><script>if('serviceWorker'in navigator&&self===top)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{}),1500))</script></body></html>
