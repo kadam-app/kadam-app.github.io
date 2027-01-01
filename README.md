@@ -31,15 +31,15 @@ It is for children who need a small push to begin. The parent holds the phone. A
 
 | Word | What it means in Kadam |
 |:-:|---|
-| <img src="docs/i-star.png" width="44" alt=""><br>**Shabash**<br>ਸ਼ਾਬਾਸ਼ | **Well done.** A star from the parent, up to 20 a day. The laaha (the gain that stays with us) is theirs already. Shabash is only our thank you. |
+| <img src="docs/i-star.png" width="44" alt=""><br>**Shabash**<br>ਸ਼ਾਬਾਸ਼ | **Well done.** A star from the parent. A good deed gives 2. Simran gives 2 for every 5 minutes, and kirtan 2 for every shabad. Up to 20 a day. The laaha (the gain that stays with us) is theirs already. Shabash is only our thank you. |
 | <img src="docs/i-kadam.png" width="44" alt=""><br>**Kadam**<br>ਕਦਮ | **A step.** One good deed is one kadam, big or small. It is never spent. |
 | <img src="docs/i-diya.png" width="44" alt=""><br>**Diya**<br>ਦੀਵਾ | **A lamp.** Ten kadam light one diya. |
 | <img src="docs/i-gift.png" width="44" alt=""><br>**Padav**<br>ਪੜਾਵ | **A stop on a journey.** The jar has reached a number that the parent chose. First say shukar, then choose. |
 | <img src="docs/i-sabar.png" width="44" alt=""><br>**Sabar**<br>ਸਬਰ | **Waiting calmly.** The best choice at a padav. The child keeps every shabash and gets one more kadam. |
 | <img src="docs/i-heart.png" width="44" alt=""><br>**Five hearts**<br>ਪੰਜ ਗੁਣ | **Five virtues:** Sanjam (self-control), Daya (kindness), Santokh (enough), Dharam (what is right), Nimrata (humble). Good deeds, sakhis and Vichar fill them with red. It never goes down. |
 | <img src="docs/i-share.png" width="44" alt=""><br>**Vand Chhako**<br>ਵੰਡ ਛਕੋ | **Share what you have.** The child shares the treat with others. |
-| <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, with a limit for each day. |
-| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Ten questions after a sakhi, and twelve short chapters with Gurbani. |
+| <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, up to five a day. A parent can change the limit. Many sakhis are first told in short pages. |
+| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Ten questions after a sakhi, and we can always go back to one. Also short chapters with Gurbani by topic: Saadh Sangat, Simran, my heart and more. |
 | <img src="docs/i-milaap.png" width="44" alt=""><br>**Milaap**<br>ਮਿਲਾਪ | **Meeting.** [Ask what is on your heart](https://kadam-app.github.io/milaap/), and take a step towards Waheguru. One answer for the child, a deeper one for grown-ups, with Gurbani beside it. What you ask stays on your phone. |
 | <img src="docs/i-thief.png" width="44" alt=""><br>**Five thieves**<br>ਪੰਜ ਚੋਰ | **Kaam, krodh, lobh, moh, ahankar.** Wanting, anger, greed, holding on and pride. Each has a virtue that answers it. |
 
@@ -63,7 +63,7 @@ To share it with your sangat, let them scan this:
 - **Sabar is the real reward.** Waiting keeps every shabash and adds a kadam. Treats are only a start.
 - **No contest.** Children are never ranked, and nothing is lost by missing a day.
 - **No game of chance.** There are no surprise prizes and no countdowns.
-- **A calm screen.** Sakhis have a daily limit, and giving shabash takes a few taps.
+- **A calm screen.** Sakhis have a limit of five a day, and giving shabash takes a few taps.
 
 ## Privacy and your data
 
@@ -72,7 +72,7 @@ To share it with your sangat, let them scan this:
 - A few times a day the app adds to the totals above: families, shabash, kadam, diyas and the five hearts. Only numbers are sent, with no name and no code that points to a family.
 - A message to us holds what the parent typed, the app version, and an email address only if they leave one.
 - Kadam has no ads of its own. Sakhis play in YouTube's player, and YouTube may show ads.
-- **An update never touches what your family saved.** Before version 1.27 went out, we updated eleven older versions to it and checked that every child, point and gift was still there. To update, tap **Settings, Update Kadam**.
+- **An update never touches what your family saved.** Before version 1.27 went out, we updated eleven older versions to it and checked that every child, point and gift was still there. When a new version is there, a line at the top of the screen says so. One tap updates.
 
 [Read the full privacy page](https://kadam-app.github.io/get/privacy/)
 
@@ -84,6 +84,7 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 
 ## What comes next
 
+- More Vichar chapters and longer sakhis
 - Paath, starting with Japji Sahib
 - More testing on real iPhones
 
