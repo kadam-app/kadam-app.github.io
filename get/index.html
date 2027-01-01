@@ -199,7 +199,7 @@ const vHeart=(k,n,ff)=>{const f=ff??(n?Math.min(.94,(1-Math.exp(-n/90))*.76+.18)
 
 document.querySelectorAll('.ht').forEach((e,i)=>e.innerHTML=vHeart(e.dataset.h,0,[.34,.5,.4,.28,.46][i]));
 /* all families together, live */
-const FEED='https://script.google.com/macros/s/AKfycbwdR4dxdb-47b0DYYL0j-30L3-BiaFVP0E0_xiyds2xdZX8S5mm-DOYfSDRGdzeXXU/exec',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FEED='',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- all families together: the shared totals. Used by the app and by the website.
    First the small file on GitHub (fast, drawn a few times a day), then the live totals. A number on the screen never goes down */
 const AF0={families:0,shabash:1559,kadam:38,diyas:0},/* what our own tests sent on December 29, 2026, before any family was counted */
