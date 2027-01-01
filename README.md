@@ -38,8 +38,8 @@ It is for children who need a small push to begin. The parent holds the phone. A
 | <img src="docs/i-sabar.png" width="44" alt=""><br>**Sabar**<br>ਸਬਰ | **Waiting calmly.** The best choice at a padav. The child keeps every shabash and gets one more kadam. |
 | <img src="docs/i-heart.png" width="44" alt=""><br>**Five hearts**<br>ਪੰਜ ਗੁਣ | **Five virtues:** Sanjam (self-control), Daya (kindness), Santokh (enough), Dharam (what is right), Nimrata (humble). Good deeds, sakhis and Vichar fill them with red. It never goes down. |
 | <img src="docs/i-share.png" width="44" alt=""><br>**Vand Chhako**<br>ਵੰਡ ਛਕੋ | **Share what you have.** The child shares the treat with others. |
-| <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, up to five a day. A parent can change the limit. Many sakhis are first told in short pages. |
-| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** Short chapters with Gurbani by topic: Saadh Sangat, Simran, my heart and more, each with ten questions. Every sakhi has its own questions, too, and we can always go back to one. |
+| <img src="docs/i-sakhi.png" width="44" alt=""><br>**Sakhi**<br>ਸਾਖੀ | **A story from Sikh history.** A video to watch together, up to five a day. A parent can change the limit. Each of the 174 sakhis is also told in short pages with drawings. |
+| <img src="docs/i-vichar.png" width="44" alt=""><br>**Vichar**<br>ਵਿਚਾਰ | **Thinking about it together.** 96 short chapters with Gurbani, in order like a journey: why it began, Saadh Sangat, Simran, my heart, living in maya. Each has ten questions, and a green check when all answers are right. Every sakhi has its own questions, too, and we can always go back to one. |
 | <img src="docs/i-milaap.png" width="44" alt=""><br>**Milaap**<br>ਮਿਲਾਪ | **Meeting.** [Ask what is on your heart](https://kadam-app.github.io/milaap/), and take a step towards Waheguru. One answer for the child, a deeper one for grown-ups, with Gurbani beside it. What you ask stays on your phone. |
 | <img src="docs/i-thief.png" width="44" alt=""><br>**Five thieves**<br>ਪੰਜ ਚੋਰ | **Kaam, krodh, lobh, moh, ahankar.** Wanting, anger, greed, holding on and pride. Each has a virtue that answers it. |
 
@@ -84,7 +84,7 @@ Or open **Settings, More, Ideas and help** in Kadam. You get a ticket number the
 
 ## What comes next
 
-- More Vichar chapters and longer sakhis
+- Easier words in every sakhi, with a fitting line of Gurbani
 - Paath, starting with Japji Sahib
 - More testing on real iPhones
 
