@@ -1971,7 +1971,8 @@ const INS=(()=>{const U=navigator.userAgent,ip=/iPad|iPhone|iPod/.test(U)||navig
     has:async()=>{try{return!!(await navigator.getInstalledRelatedApps?.())?.length}catch{return false}},
     async tap(){if(await go())return;if(inapp||other)return open('app');if(an&&!sam&&'onbeforeinstallprompt'in window){open('wait');if(await INS.has()&&mode==='wait')set('had');return}open('steps')}}})();
 /* ---------- on the phone: install, saved copies, updates, TV ---------- */
-const APPV='1.80',standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+/* WRAP: Kadam as an Android app for Samsung Kids (apk2). Google refuses its sign-in there, so a copy brings the children over */
+const APPV='1.81',WRAP=/ KadamApp\//.test(navigator.userAgent)&&!!window.KadamApp,standalone=WRAP||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 let newer=null;
 INS.on(done=>{if(done)pref('insno',Date.now()+3e11);$('#insc')?.remove();insCard()});
 /* ask the phone to keep the data even when space runs low */
@@ -2063,6 +2064,7 @@ Object.assign(DO,{msgs(){const q={type:'msgs',busy:1,err:''};openSheet(q);askMsg
  install(){if(!INS.phone||IOS&&D.kids?.length)return openSheet({type:'install'});INS.tap()},
  async copy(){const f=new File([JSON.stringify({app:'seva-stars',v:1,at:Date.now(),data:await localdb.all()})],`kadam-${new Date().toLocaleDateString('en-CA')}.json`,{type:'application/json'});
   const ok=()=>{pref('copy',Date.now());if(S.sheet?.type==='keep')sheet.close();else draw();render();toast('Copy saved')};
+  if(WRAP){window.kadamSaved=y=>y?ok():toast('Not saved.');return KadamApp.save(f.name,await f.text())}
   if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],title:'Kadam copy'});return ok()}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);ok()},
  bring(){openSheet({type:'bring'});localdb.before().then(b=>{if(b?.st&&S.sheet?.type==='bring'&&!S.sheet.data){S.sheet.b4=b;draw()}})},bring4(){const b=S.sheet.b4,data=mend(b.st);openSheet({type:'bring',data,at:b.at})},
@@ -2103,9 +2105,11 @@ history.replaceState({k:0},'');addEventListener('popstate',e=>{hAt=+e.state?.k||
   /* back on the family screen: drop what is left, so the next Back leaves the app */
   if(!hDepth()&&hAt){hSkip=1;history.go(-hAt);setTimeout(()=>{hSkip=0},500)}else hSync()});
 document.addEventListener('click',hSync);document.addEventListener('close',hSync,true);document.addEventListener('cancel',hSync,true);
+
+if(WRAP)try{Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{KadamApp.awake(true);return{addEventListener(){},release:async()=>KadamApp.awake(false)}}}})}catch{}
 /* ---------- the family's own Google Drive: optional, only when a parent signs in. Kadam asks for one permission: its own hidden file.
    There is no server of ours. The pass from Google lives in memory for about an hour and is never written down ---------- */
-const GID='170703016108-mq2v8690d72dggp93ai65569pqmrpng8.apps.googleusercontent.com',GS='https://www.googleapis.com/auth/drive.appdata',GF='kadam.json',GAPI='https://www.googleapis.com/';
+const GID=WRAP?'':'170703016108-mq2v8690d72dggp93ai65569pqmrpng8.apps.googleusercontent.com',GS='https://www.googleapis.com/auth/drive.appdata',GF='kadam.json',GAPI='https://www.googleapis.com/';
 let gTok='',gExp=0,gApi=null,gBusy=0,gWait=0,gTry=0,gOpen=0;
 const gOn=()=>!!GID&&pref('g')==='1',gLive=()=>gTok&&Date.now()<gExp-6e4;
 const gLoad=()=>gApi??=window.google?.accounts?.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script'),bad=()=>{s.remove();gApi=null;no({code:'net'})};s.src='https://accounts.google.com/gsi/client';s.onload=()=>window.google?.accounts?.oauth2?ok():bad();s.onerror=bad;document.head.append(s);setTimeout(()=>{if(!window.google?.accounts?.oauth2)bad()},15000)});
