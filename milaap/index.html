@@ -102,6 +102,36 @@ async function gurmukhi(box,q){
  const k=key(q);const h=k.length<6?[]:texts.filter(t=>t.k.includes(k));
  if(h.length){box.append(el('p','',h.length>1?'I found it in '+h.length+' places. Here are the first ones, exactly as stored.':'I found it. This is the line, exactly as stored.'));for(const t of h.slice(0,3))box.append(quote([t[0]],SRC[t[1]](t[2]),null))}
  else box.append(el('p','','I can’t find these exact words in my texts, so please don’t take them as Gurbani from me. One letter may be typed differently. Check with the Gurdwara or a printed pothi.'))}
+// words that say plainly what a question is about
+const KW=[['gurdwara',/\b(gurdwar\w*|orange flag|gurudwar\w*|nishan sahib|darbar sahib|golden temple)\b/i],
+ ['langar',/\b(langar|parshad|prashad|halwa)\b/i],
+ ['kirtan',/\b(kirtan|tabla|harmonium|vaja)\b/i],
+ ['bani',/\b(nitnem|japji|jap ji|paath|gurbani|rehras|sohila|sukhmani|mool mantar|gurmukhi|banis?)\b/i],
+ ['granth',/\b(granth|matha|rumala|chaur|hukamnama)\b/i],
+ ['amritvela',/\b(amrit ?vela|amritwela|[345] ?a\.?m\.?|wake up early|get up early)\b/i],
+ ['khalsa',/\b(khalsa|kirpans?|swords?|singhs?|kaurs?|karas?|kangha|kachera|amrit|panj pyare|rehat|five ks|5 ks|amritdhari|knife|bracelet)\b/i],
+ ['shaheedi',/\b(sahibzad\w*|shaheed\w*|martyr\w*|zorawar|fateh singh|ajit singh|jujhar|gujri|tegh? bahadur|gujar kaur)\b/i],
+ ['ritual',/\b(horoscopes?|astrolog\w*|nazar|evil eye|black cat|lucky|unlucky|black thread|bad luck|curse[ds]?|ghosts?|magic|karva chauth|superstition\w*|pilgrimage|keep a fast|fasting)\b/i],
+ ['gurpurab',/\b(gurpurabs?|vaisakhi|baisakhi|diwali|bandi chh?or|hola mohalla|nagar kirtan|diyas?)\b/i],
+ ['share',/\b(dasvandh|daswandh|donat\w*|charity|sharing|share|10 percent|tenth|homeless|beggars?)\b/i],
+ ['equal',/\b(castes?|jatt?|girls and boys|boys and girls|skin|equal)\b/i],
+ ['thieves',/\b(five thieves|5 thieves|kaam|krodh|lobh|moh|ahankar|lust|greed\w*|porn)\b/i],
+ ['afterlife',/\b(heaven|hell|reborn|rebirth|reincarnat\w*|mukti|sach khand|84 lakh|next life|past life|soul)\b/i],
+ ['sabar',/\b(sabar|santokh|patien(t|ce)|waiting|bored|boring|lost the (game|match)|lost the \w+ (game|match))\b/i],
+ ['daya',/\b(animals?|spiders?|bugs?|insects?|ants?|birds?|dogs?|cats?|puppy|daya|nature|waste (food|water)|save water|my plate)\b/i],
+ ['creation',/\b(who|how|why|did|where)\b.*\b(made|make|making|created?|painted|come from)\b.*\b(world|earth|sun|moon|stars?|sky|animals?|dinosaurs?|people|mountains?|rainbow|universe|trees|flowers|ocean|sea|spiders|mosquito\w*|bugs|me)\b/i],
+ ['creation',/\b(rainbow|mountains?|people|animals|world|universe)\b.*\b(come from|made|created|begin|began|start)\b/i],
+ ['creation',/\b(big bang|evolution|aliens?)\b/i],
+ ['suffering',/\b(wars?|earthquakes?|bad (guys|people|things happen)|suffer\w*|injustice|innocent)\b/i],
+ ['money',/\b(fired|laid off|bankrupt|rent|debts?|salary|my boss|bills|no money|unemployed|rich|manager)\b/i],
+ ['busyparent',/\b(mom|dad|mama|papa|mummy|daddy|parents?)\b.*\b(busy|phone|no time|never plays?|always working|yells?|yelled|shout\w*|scream\w*)\b/i],
+ ['friends',/\b(make friends|new kid|shy|best friend|good friends?|my buddy|my friend wants)\b/i],
+ ['guru',/\b(ten gurus|the gurus?|a guru|guru nanak\w*|guru gobind\w*|guru arjan|guru har\w*|guru ram\w*|guru amar\w*|guru angad)\b/i],
+ ['sikh',/\b(what is sikhi|be(ing)? a (good |real |true )?sikh|is a sikh|new to sikhi|fake sikh|bad sikh|sikhism)\b/i],
+ ['death',/\b(died|passed away|funeral)\b/i],
+ ['NONE',/\d+ ?(x|times|plus|minus|\+|\*) ?\d+|\b(fastest|tallest|election|bones|weather|football|recipe|capital of)\b/i]];
+// the answer for a question: nearest example question, a little of the older guesser, and plain words
+function choose(q,n,old){const s={};for(const [i,v] of n)s[i]=Math.max(s[i]||0,v);for(const [i,v] of old)s[i]=(s[i]??.2)+.2*v;for(const i of new Set(KW.filter(k=>k[1].test(q)).map(k=>k[0])))s[i]=(s[i]??.25)+.25;const o=Object.keys(s).sort((a,b)=>s[b]-s[a]),c=o[0];return [c,Math.min(1,s[c]),o.slice(1).filter(k=>cards[k]&&s[k]>.3).slice(0,3)]}
 async function ask(q,force){
  q=q.trim();if(!q||!cards.essence)return;document.body.classList.add('on');const me=el('div','me',q);$('log').append(me);const box=el('div','a');$('log').append(box);let got='';
  if(/[\u0a05-\u0a39]/.test(q)){await gurmukhi(box,q);got='text'}
@@ -109,21 +139,22 @@ async function ask(q,force){
   const fight=who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q),first=!force&&(HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!fight?'ABUSE':null),bully=!force&&!first&&ABUSE.test(q),topic=!force&&!first&&!bully&&cards.chautha&&/\b(ch?a?u?th[aei]+ pad+|turiya|fourth state|(three|3|trai|tre) gun)/i.test(q)?'chautha':null,fear=topic||!force&&!first&&!bully&&!self.modelReady&&!/\b(die|dying|death|dead|exam|test|god|waheguru)\b/i.test(q)&&(/\bbull(y|ies|ied|ying)\b/i.test(q)?'bully':/\b(scared|afraid|frightened|nightmares?|bad dreams?)\b/i.test(q)?'scared':null);
   // danger is answered at once, before any download
   if(!force&&!first&&!bully&&!fear&&!self.modelReady){top0(me);await need(box,'model',who==='kid'?'To understand what you type, Milaap needs a helper on this phone. Ask Mama or Papa first. Or tap one of the questions.':'To understand your own words, Milaap needs a small helper on this phone. It is downloaded once, and your question stays here. You can also tap one of the questions.')}
-  const ai=!force&&!topic&&self.modelReady,n=ai?Engine.near(q):null,r=force?[[force,1]]:ai?n.old:[[first||fear||'bully',1],...(bully?[['ABUSE',.3]]:[])];let [c,p]=r[0];const isNew=n&&(n[0][1]>.8||n[0][1]>.55&&!r.some(x=>x[0]===n[0][0]));const safe=HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!(who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q))?'ABUSE':null;
+  const ai=!force&&!topic&&self.modelReady,n=ai?Engine.near(q):null,r=force?[[force,1]]:ai?n.old:[[first||fear||'bully',1],...(bully?[['ABUSE',.3]]:[])];let [c,p]=r[0];const mix=n&&choose(q,n,r);const safe=HURT.test(q)?'SELFHARM':ABUSE.test(q)&&!(who==='kid'&&KIDFIGHT.test(q)&&!/touch|secret|private/i.test(q))?'ABUSE':null;
   const pr=n=>(r.find(x=>x[0]===n)||[0,0])[1];
   let soft=false;
-  if(safe)c=safe;else if(!force&&pr('SELFHARM')>.2)c='SELFHARM';else if(!force&&pr('ABUSE')>.7&&!(who==='kid'&&KIDFIGHT.test(q)))c='ABUSE';
+  const same=n&&n[0][1]>.93&&cards[n[0][0]];if(safe)c=safe;else if(same){c=n[0][0];p=n[0][1]}else if(!force&&pr('SELFHARM')>.2)c='SELFHARM';else if(!force&&pr('ABUSE')>.7&&!(who==='kid'&&KIDFIGHT.test(q)))c='ABUSE';
   else if(!force&&pr('ABUSE')>.2){soft=true;const n=who==='kid'&&KIDFIGHT.test(q)?['bully',1]:r.find(x=>cards[x[0]]);c=n[0];p=n[1]/(1-pr('ABUSE'))}
   else if(/\bang\s*\d+/i.test(q))c='NONE';
-  else if(isNew){c=n[0][0];p=n[0][1]}
+  else if(mix)[c,p]=mix;
   got=c;
   const draw=(w0)=>{const who=w0,top=box;{const box=el('div','v');
   if(!KID){const sw=el('div','sw');sw.setAttribute('role','group');sw.setAttribute('aria-label','This answer is for');for(const [k,t] of [['kid','For a child'],['adult','For a grown-up']]){const b=el('button','',t);b.setAttribute('aria-pressed',k===who);b.onclick=()=>{if(k!==who){setWho(k);draw(k);top.querySelector('.sw [aria-pressed=true]').focus({preventScroll:true})}};sw.append(b)}box.append(sw)}
   if(FIX[c]&&(safe||force||p>=TH||c==='SELFHARM'||c==='ABUSE'||c==='NONE')){for(const t of FIX[c][who]||FIX[c].all)box.append(el('p','',t))}
   else{
-   let weak=!force&&p<TH;const x=cards[weak?'essence':c];got=x.id+(weak?' (unsure, was '+c+')':'');
+   let weak=!force&&p<(mix?.4:TH);const x=cards[weak?'essence':c];got=x.id+(weak?' (unsure, was '+c+')':'');
    if(weak)box.append(el('p','small','I am not sure I understood you well. This is what holds in everything:'));
-   else if(n&&!soft&&p<.6&&n[0][1]<.6)box.append(el('p','small',who==='kid'?'I may not have an answer to exactly this question yet. This is the nearest one I have:':'I may not have a written answer to exactly this question. This is the nearest one I have:'));
+   else if(mix&&!soft&&p<.6){box.append(el('p','small',who==='kid'?'I may not have an answer to exactly this question yet. This is the nearest one I have.':'I may not have a written answer to exactly this question. This is the nearest one I have.'));
+    if(mix[2].length){const a=el('div','chips');a.style.margin='0 0 18px';for(const k of mix[2])a.append(tap(k,who));box.append(el('p','small','Or did you mean one of these?'),a)}}
    for(const y of x[who])box.append(typeof y==='string'?el('p','',y):quote(y.t,y.src,y.m));
    const t=el('div','try');t.append(el('b','','One small step today'),document.createTextNode(x[who+'try']));box.append(t);
    if(soft)box.append(el('p','small',who==='kid'?'If someone hits you, touches you in a wrong way or wants you to keep a secret, it is not your fault. Tell a grown-up you trust today.':'If someone in your home hurts or threatens you, that is different, and not yours to bear. In the United States call 1-800-799-7233, or 911 in danger.'));
